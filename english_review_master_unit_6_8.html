@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Review Master: Unit 6 - 8</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .option-btn { transition: all 0.15s ease; }
+    .option-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-sky-600 text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center font-extrabold text-lg">
+          ER
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+            English Review Master: Unit 6 - 8
+          </h1>
+          <p class="text-xs text-blue-100" id="header-subtitle">
+            Tổng cộng 465 câu hỏi (155 câu/Unit) • Đủ 7 đề mục • Chấm điểm tức thì
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions: JSON Manager -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openJsonModal()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold border border-white/25 transition flex items-center gap-1.5">
+          <span>⚙️</span> Nạp / Sửa JSON
+        </button>
+        <button onclick="exportJsonFile()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-xs sm:text-sm font-semibold shadow transition flex items-center gap-1.5">
+          <span>⬇️</span> Tải file JSON
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 pb-2 flex items-center gap-2 overflow-x-auto">
+      <button id="tab-answers" onclick="switchTab('answers')" class="nav-tab whitespace-nowrap px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold transition">
+        📋 Bảng Đáp Án Chính Thức
+      </button>
+      <button id="tab-unit6" onclick="switchTab('unit6')" class="nav-tab whitespace-nowrap px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold transition">
+        Unit 6 Review
+      </button>
+      <button id="tab-unit7" onclick="switchTab('unit7')" class="nav-tab whitespace-nowrap px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold transition">
+        Unit 7 Review
+      </button>
+      <button id="tab-unit8" onclick="switchTab('unit8')" class="nav-tab whitespace-nowrap px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold transition">
+        Unit 8 Review
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2"></div>
+    <div id="view-container"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Dữ liệu đáp án chuẩn theo sách: Unit 6 (tr.255), Unit 7 (tr.256), Unit 8 (tr.257).</span>
+      <span>Tiến độ tự động lưu trên trình duyệt (LocalStorage).</span>
+    </div>
+  </footer>
+
+  <!-- Modal Nạp / Chỉnh sửa JSON -->
+  <div id="json-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">Nạp / Chỉnh sửa dữ liệu JSON</h2>
+          <p class="text-xs text-slate-500">Dán JSON hoặc tải file .json từ máy tính để cập nhật ngay vào ứng dụng.</p>
+        </div>
+        <button onclick="closeJsonModal()" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="p-5 flex-1 overflow-y-auto space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-semibold cursor-pointer border border-indigo-200">
+            📂 Chọn file .json từ máy
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importJsonFile(event)">
+          </label>
+          <button onclick="resetDefaultData()" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 text-xs font-semibold border border-amber-200">
+            ↩️ Khôi phục 465 câu gốc
+          </button>
+        </div>
+        <textarea id="json-editor" class="w-full h-80 font-mono text-xs p-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-slate-50"></textarea>
+        <p id="json-error" class="text-xs text-rose-600 font-semibold hidden"></p>
+      </div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex justify-end gap-2">
+        <button onclick="closeJsonModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200">Đóng</button>
+        <button onclick="saveJsonFromModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow">Lưu & Áp dụng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU ĐẦY ĐỦ 465 CÂU HỎI (155 CÂU / UNIT × 3 UNIT)
+    // =========================================================================
+    const DEFAULT_DATA = {
+      answerKeys: {
+        unit6: {
+          title: "UNIT 6 REVIEW (Trang 255)",
+          I: ["A","B","D","A","B","C","B","D","B","D"],
+          II: ["B","C","B","A","B","C","D","A","D","C","A","D","B","C","D","B","A","C","D","B","B","D","A","C","B","D","A","D","A","C","B","C","C","D","B","C","A","C","D","A","B","C","A","D","C","B","A","B","B","A"],
+          III: ["B","C","A","B","A","A","D","D","D","C","C","B","B","D","A","D","B","A","B","C","B","C","A","C","A","B","D","D","B","B","D","A","D","C","A","B","B","D","A","B","D","B","D","A","C","B","D","A","D","C"],
+          IV: ["B","B","A","C","C","D","C","D","A","C","A","C","B","C","D"],
+          V: ["A","C","D","C","B","A","A","D","B","D"],
+          VI_A: [
+            "Is the pyramid in Egypt older than Machu Picchu in Peru?",
+            "He loves riding his/ a bike down a big hill.",
+            "How does he go to work every day?",
+            "He isn't wearing a tie today.",
+            "Tony and Sarah are waiting for a bus at the moment."
+          ],
+          VI_B: [
+            "is (10 centimeters) taller.",
+            "are more expensive than",
+            "tell me the way to",
+            "is better than",
+            "Can/ Could I speak to"
+          ],
+          VII_B: ["B","D","C","A","B","D","C","B","B","C"]
+        },
+        unit7: {
+          title: "UNIT 7 REVIEW (Trang 256)",
+          I: ["C","B","A","A","D","B","D","C","A","D"],
+          II: ["A","D","B","D","C","A","B","C","A","D","B","A","D","B","C","B","A","C","D","C","A","A","B","D","A","C","D","B","A","B","C","A","D","A","C","B","D","B","A","D","D","C","B","A","C","D","A","B","C","A"],
+          III: ["C","D","A","B","B","A","D","B","D","D","A","C","B","C","A","C","D","C","D","C","A","A","B","D","C","A","B","B","A","C","D","D","B","A","A","D","B","A","C","B","A","D","C","B","A","C","A","B","D","A"],
+          IV: ["B","D","D","B","D","A","D","B","A","B","D","C","D","B","B"],
+          V: ["B","A","D","C","A","A","D","B","C","C"],
+          VI_A: [
+            "My sister is doing her/the homework at the moment.",
+            "He often wears a suit at work but today he is wearing jeans and a T-shirt.",
+            "Anna looked after my dog while I was on holiday.",
+            "I normally work in an office but today I am working from home.",
+            "Would you like to come for dinner this weekend/ at the weekend?"
+          ],
+          VI_B: [
+            "my smart phone to take",
+            "interested in reading books",
+            "give me (some) information about / tell me",
+            "you like to",
+            "planning to finish work"
+          ],
+          VII_B: ["D","B","C","D","A","A","B","A","C","B"]
+        },
+        unit8: {
+          title: "UNIT 8 REVIEW (Trang 257)",
+          I: ["D","C","C","D","A","A","B","A","C","D"],
+          II: ["A","C","B","D","A","C","A","B","D","C","A","B","B","A","C","D","C","A","B","A","D","B","B","D","A","C","A","B","C","B","D","A","C","B","A","D","B","B","A","B","D","C","A","B","B","C","A","B","D","A"],
+          III: ["B","C","D","A","B","C","C","A","D","D","B","C","A","D","B","C","D","D","B","A","A","B","C","B","D","A","D","C","B","A","D","A","D","A","B","D","C","C","C","A","D","B","C","A","D","A","A","B","C","D"],
+          IV: ["B","B","D","A","D","C","D","C","B","B","B","D","A","C","A"],
+          V: ["A","B","B","A","C","B","A","B","C","D"],
+          VI_A: [
+            "Tonight, I am going to take photos of the Moon with my new camera.",
+            "What are the best things to do in the city?",
+            "I like my/ the village because I spent a lot of my childhood there.",
+            "She enjoys looking around a place without a guide.",
+            "Do they plan to do everything together?"
+          ],
+          VI_B: [
+            "so I only need",
+            "because the traffic is",
+            "is the busiest",
+            "is best at",
+            "is going to visit"
+          ],
+          VII_B: ["B","B","A","D","C","B","C","C","A","D"]
+        }
+      },
+      units: {
+        unit6: {
+          name: "Unit 6 Review",
+          sections: [
+            {
+              id: "I", title: "I. Phonetics (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. expensive","B. excuse","C. especial","D. exit"], ans: "A" },
+                { num: 2, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. statue","B. dangerous","C. travelling","D. animal"], ans: "B" },
+                { num: 3, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. boring","B. holiday","C. crossroad","D. comfortable"], ans: "D" },
+                { num: 4, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. travelled","B. invited","C. decided","D. suggested"], ans: "A" },
+                { num: 5, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. dry","B. easy","C. skyscraper","D. passerby"], ans: "B" },
+                { num: 6, q: "Choose the word that is differently stressed from the others:", options: ["A. dangerous","B. difficult","C. expensive","D. interesting"], ans: "C" },
+                { num: 7, q: "Choose the word that is differently stressed from the others:", options: ["A. quiet","B. arrive","C. boring","D. noisy"], ans: "B" },
+                { num: 8, q: "Choose the word that is differently stressed from the others:", options: ["A. comfortable","B. different","C. hovercraft","D. university"], ans: "D" },
+                { num: 9, q: "Choose the word that is differently stressed from the others:", options: ["A. station","B. presentation","C. stationary","D. factory"], ans: "B" },
+                { num: 10, q: "Choose the word that is differently stressed from the others:", options: ["A. family","B. similar","C. favourite","D. appearance"], ans: "D" }
+              ]
+            },
+            {
+              id: "II", title: "II. Vocabulary (1–50)", type: "mcq",
+              questions: [
+                { num: 1, q: "If you go running, you should put on your _______.", options: ["A. flip-flops","B. trainers","C. indoor shoes","D. slippers"], ans: "B" },
+                { num: 2, q: "People often wear a _______ around the neck for style or warmth.", options: ["A. necklace","B. tie","C. scarf","D. belt"], ans: "C" },
+                { num: 3, q: "Which of the following does a footballer normally wear?", options: ["A. a scarf","B. shorts","C. a cardigan","D. a tie"], ans: "B" },
+                { num: 4, q: "Which of the following is NOT part of a suit?", options: ["A. tie","B. waistcoat","C. jacket","D. trousers"], ans: "A" },
+                { num: 5, q: "Which of the following do you wear on your head?", options: ["A. socks","B. a hat","C. trainers","D. tights"], ans: "B" },
+                { num: 6, q: "What is another name for a sweater?", options: ["A. a jacket","B. a top","C. a jumper","D. a suit"], ans: "C" },
+                { num: 7, q: "Mr. Brown is _______. There is no hair on his head.", options: ["A. blonde","B. curly","C. grey","D. bald"], ans: "D" },
+                { num: 8, q: "It's cold today. I'll wear my _______, and I'll take my coat, too.", options: ["A. jacket","B. top","C. cap","D. T-shirt"], ans: "A" },
+                { num: 9, q: "You wear a _______ on your head.", options: ["A. coat","B. tie","C. blouse","D. cap"], ans: "D" },
+                { num: 10, q: "_______ are a type of sports shoes.", options: ["A. Sandals","B. Flip flops","C. Sneakers","D. Slippers"], ans: "C" },
+                { num: 11, q: "People often wear wool _______ to keep their feet warm in winter.", options: ["A. socks","B. gloves","C. shorts","D. pants"], ans: "A" },
+                { num: 12, q: "A _______ is similar to a jumper, but made of cotton.", options: ["A. sweater","B. top","C. shirt","D. sweatshirt"], ans: "D" },
+                { num: 13, q: "Girls wear a _______ on their bottom half.", options: ["A. scarf","B. skirt","C. dress","D. blouse"], ans: "B" },
+                { num: 14, q: "Girls and boys wear _______ to keep their legs warm.", options: ["A. socks","B. trainers","C. trousers","D. skirts"], ans: "C" },
+                { num: 15, q: "A smart top with buttons is called a _______.", options: ["A. crop top","B. T-shirt","C. jumper","D. shirt"], ans: "D" },
+                { num: 16, q: "- What _______ of clothes do you like wearing? - Casual and comfortable clothes.", options: ["A. size","B. type","C. color","D. name"], ans: "B" },
+                { num: 17, q: "Martin wears a _______ when it's hot outside.", options: ["A. T-shirt","B. jacket","C. jumper","D. suit"], ans: "A" },
+                { num: 18, q: "Joe has a job interview today, so he's wearing a smart _______.", options: ["A. T-shirt","B. top","C. suit","D. blouse"], ans: "C" },
+                { num: 19, q: "Rosa wears a _______ to keep warm when she goes outside in the winter.", options: ["A. dress","B. skirt","C. blouse","D. coat"], ans: "D" },
+                { num: 20, q: "Stella wears _______ when she goes to a formal party.", options: ["A. a T-shirt","B. a long dress","C. jeans","D. shorts"], ans: "B" },
+                { num: 21, q: "Monica wears _______ at school in summer so her legs don't get hot.", options: ["A. a skirt","B. jeans","C. shorts","D. a top"], ans: "B" },
+                { num: 22, q: "She looks so young with _______ and a black skirt.", options: ["A. trousers","B. shorts","C. a dress","D. a top"], ans: "D" },
+                { num: 23, q: "You need to be quite _______ to play basketball. Many players are over 2 meters.", options: ["A. tall","B. medium height","C. high","D. short"], ans: "A" },
+                { num: 24, q: "The doctor told me I was _______ and needed to cut down on fatty foods.", options: ["A. short","B. curly","C. fat","D. straight"], ans: "C" },
+                { num: 25, q: "Which of the following is NOT used to describe hair?", options: ["A. blonde","B. fun","C. curly","D. dark"], ans: "B" },
+                { num: 26, q: "My father looked ten years younger when he shaved off his _______.", options: ["A. age","B. appearance","C. height","D. beard"], ans: "D" },
+                { num: 27, q: "You have to _______ your bicycle and walk now.", options: ["A. get off","B. put off","C. take off","D. go off"], ans: "A" },
+                { num: 28, q: "Nowadays, the delivery company often uses a _______ to transport packages around the city.", options: ["A. horse","B. bicycle","C. scooter","D. van"], ans: "D" },
+                { num: 29, q: "We arrived at the airport just in time to catch the _______.", options: ["A. plane","B. ferry","C. train","D. bus"], ans: "A" },
+                { num: 30, q: "My brother loves riding his new _______ at the weekend.", options: ["A. car","B. bus","C. motorbike","D. van"], ans: "C" },
+                { num: 31, q: "Which of these is used to travel on water?", options: ["A. a bus","B. a ship","C. a train","D. a bicycle"], ans: "B" },
+                { num: 32, q: "What do you call a vehicle with two wheels and no engine?", options: ["A. a car","B. a motorcycle","C. a bicycle","D. a bus"], ans: "C" },
+                { num: 33, q: "Which vehicle is usually used for public transport in cities?", options: ["A. a lorry","B. a bicycle","C. a bus","D. an airplane"], ans: "C" },
+                { num: 34, q: "Which vehicle runs on rails?", options: ["A. a car","B. a scooter","C. a ferry","D. a train"], ans: "D" },
+                { num: 35, q: "What is the name of the vehicle that helps people move heavy and bulky goods?", options: ["A. a bus","B. a truck","C. tram","D. a car"], ans: "B" },
+                { num: 36, q: "We took a _______ to the hotel.", options: ["A. a bike","B. a scooter","C. a taxi","D. a motorbike"], ans: "C" },
+                { num: 37, q: "In The Hague, you can see a lot of _______ which travel along metal tracks in the street.", options: ["A. trams","B. motorbikes","C. scooters","D. ferries"], ans: "A" },
+                { num: 38, q: "A _______ is a large road vehicle that is used for transporting large amounts of goods.", options: ["A. tram","B. subway","C. lorry","D. ship"], ans: "C" },
+                { num: 39, q: "I love taking the little wooden _______ out on to the lake.", options: ["A. ferry","B. ship","C. hovercraft","D. rowing boat"], ans: "D" },
+                { num: 40, q: "The railway system that runs under the ground below a big city is called _______.", options: ["A. the subway","B. the airport","C. the station","D. the port"], ans: "A" },
+                { num: 41, q: "It is difficult to get _______ plane tickets during high season.", options: ["A. comfortable","B. cheap","C. fast","D. easy"], ans: "B" },
+                { num: 42, q: "You shouldn't walk alone in the woods at night. It's really _______.", options: ["A. funny","B. boring","C. dangerous","D. expensive"], ans: "C" },
+                { num: 43, q: "Travelling to the airport by taxi is _______ but very expensive.", options: ["A. fast","B. inconvenient","C. uncomfortable","D. quiet"], ans: "A" },
+                { num: 44, q: "I think a 12-hour plane journey is _______. There is nothing to do on board.", options: ["A. dangerous","B. slow","C. noisy","D. boring"], ans: "D" },
+                { num: 45, q: "The street is not _______ for children to play in.", options: ["A. short","B. cheap","C. safe","D. easy"], ans: "C" },
+                { num: 46, q: "That car is too _______. I haven't got enough money to buy it.", options: ["A. high","B. expensive","C. difficult","D. safe"], ans: "B" },
+                { num: 47, q: "A place where two roads meet and cross each other is called _______.", options: ["A. crossroads","B. crossstreets","C. crosses","D. crosslines"], ans: "A" },
+                { num: 48, q: "Drivers and riders should give way to _______ waiting to cross the street.", options: ["A. climbers","B. pedestrians","C. statues","D. motorists"], ans: "B" },
+                { num: 49, q: "Which of the following is likely to be found in a town square?", options: ["A. a swimming pool","B. a statue","C. a classroom","D. a factory"], ans: "B" },
+                { num: 50, q: "It's very expensive to use the _______ in town, so we should travel by bus.", options: ["A. car park","B. garden","C. square","D. pedestrian zone"], ans: "A" }
+              ]
+            },
+            {
+              id: "III", title: "III. Grammar (1–50)", type: "mcq",
+              questions: [
+                { num: 1, q: "Look! That man _______ a pink dress!", options: ["A. wears","B. is wearing","C. wear","D. wearing"], ans: "B" },
+                { num: 2, q: "Be quiet, please! My little niece _______.", options: ["A. sleep","B. sleeps","C. is sleeping","D. to sleep"], ans: "C" },
+                { num: 3, q: "What type of clothes _______ you _______ a lot of?", options: ["A. do / have","B. do / having","C. are / having","D. are / have"], ans: "A" },
+                { num: 4, q: "They _______ TV now because they have to do their homework.", options: ["A. not watch","B. aren't watching","C. don't watch","D. aren't watch"], ans: "B" },
+                { num: 5, q: "I _______ Laura's phone to call you because there's a problem with mine.", options: ["A. am using","B. use","C. uses","D. using"], ans: "A" },
+                { num: 6, q: "My mother _______ a book in the living room now.", options: ["A. is reading","B. reading","C. reads","D. read"], ans: "A" },
+                { num: 7, q: "My sister _______ long blonde hair and she looks really beautiful.", options: ["A. is having","B. having","C. have","D. has"], ans: "D" },
+                { num: 8, q: "She usually _______ to work by car, but today she _______ by bus.", options: ["A. is going / goes","B. goes / going","C. goes / goes","D. goes / is going"], ans: "D" },
+                { num: 9, q: "Peter _______ watching action movies in the evening.", options: ["A. is loving","B. love","C. is love","D. loves"], ans: "D" },
+                { num: 10, q: "_______ your mother cooking in the kitchen now?", options: ["A. Does","B. Do","C. Is","D. Are"], ans: "C" },
+                { num: 11, q: "My manager is in her office and she _______ to someone on the phone.", options: ["A. talk","B. talks","C. is talking","D. to talk"], ans: "C" },
+                { num: 12, q: "_______ your parents know your best friend?", options: ["A. Does","B. Do","C. Is","D. Are"], ans: "B" },
+                { num: 13, q: "_______ Maria _______ listening to classical music?", options: ["A. Is / liking","B. Does / like","C. Are / like","D. Do / like"], ans: "B" },
+                { num: 14, q: "_______ Peter _______ tennis at the moment?", options: ["A. Is / play","B. Does / play","C. Does / playing","D. Is / playing"], ans: "D" },
+                { num: 15, q: "_______ your brother and your sister learning to drive?", options: ["A. Are","B. Is","C. Do","D. Does"], ans: "A" },
+                { num: 16, q: "Mike _______ to work today because he's ill.", options: ["A. doesn't go","B. not goes","C. isn't go","D. isn't going"], ans: "D" },
+                { num: 17, q: "- \"Are you listening to me?\" - \"Yes, I _______.\"", options: ["A. is","B. am","C. isn't","D. am not"], ans: "B" },
+                { num: 18, q: "Louise thinks learning English is _______ than learning Japanese.", options: ["A. easier","B. more easy","C. easy","D. so easy"], ans: "A" },
+                { num: 19, q: "His younger sister is _______ than his brother.", options: ["A. tall","B. taller","C. more taller","D. more tall"], ans: "B" },
+                { num: 20, q: "I think travelling by plane is _______ than travelling by car.", options: ["A. comfortable","B. most comfortable","C. more comfortable","D. as comfortable"], ans: "C" },
+                { num: 21, q: "My new laptop is _______ than the old one.", options: ["A. big","B. bigger","C. more big","D. more bigger"], ans: "B" },
+                { num: 22, q: "Our new hotel room is _______ than our old room.", options: ["A. good","B. more good","C. better","D. best"], ans: "C" },
+                { num: 23, q: "Today is _______ than yesterday.", options: ["A. sunnier","B. sunny","C. sun","D. more sunny"], ans: "A" },
+                { num: 24, q: "Huilan thought going by boat was _______ than the zip line.", options: ["A. dangerous","B. as dangerous","C. more dangerous","D. most dangerous"], ans: "C" },
+                { num: 25, q: "The journey was _______ than I remembered.", options: ["A. farther","B. more far","C. more farther","D. most far"], ans: "A" },
+                { num: 26, q: "This café is _______ than that one.", options: ["A. nice","B. nicer","C. more nicer","D. nicest"], ans: "B" },
+                { num: 27, q: "The weather today is _______ than it was yesterday.", options: ["A. bad","B. more bad","C. most bad","D. worse"], ans: "D" },
+                { num: 28, q: "Do you think Paris is _______ than London?", options: ["A. expensive","B. most expensive","C. as expensive","D. more expensive"], ans: "D" },
+                { num: 29, q: "Can you help me? How _______ I _______ to the station?", options: ["A. do / getting","B. do / get","C. am / get","D. do / to get"], ans: "B" },
+                { num: 30, q: "The park is _______ the end of this road.", options: ["A. in","B. at","C. on","D. by"], ans: "B" },
+                { num: 31, q: "The bank is _______ your left when you get to the corner.", options: ["A. by","B. at","C. in","D. on"], ans: "D" },
+                { num: 32, q: "Don't turn right _______ North Road, just go straight on.", options: ["A. onto","B. on","C. to","D. up"], ans: "A" },
+                { num: 33, q: "The statue is _______ the corner of First and Second Street.", options: ["A. in","B. by","C. to","D. on"], ans: "D" },
+                { num: 34, q: "I got _______ the train and walked home.", options: ["A. on","B. up","C. off","D. down"], ans: "C" },
+                { num: 35, q: "She walked _______ the station and got into a taxi.", options: ["A. out of","B. off","C. on","D. away"], ans: "A" },
+                { num: 36, q: "There is a bicycle path _______ the bridge.", options: ["A. over","B. under","C. away","D. down"], ans: "B" },
+                { num: 37, q: "To get to my house you have to walk _______ a hill.", options: ["A. through","B. up","C. off","D. out of"], ans: "B" },
+                { num: 38, q: "Walk _______ the university and the hospital is on the left.", options: ["A. over","B. under","C. up","D. past"], ans: "D" },
+                { num: 39, q: "We can't get the sofa _______ the door, it's too big.", options: ["A. through","B. across","C. towards","D. back"], ans: "A" },
+                { num: 40, q: "Walk _______ this street for about five minutes, and you'll see it in front of you.", options: ["A. away","B. along","C. through","D. off"], ans: "B" },
+                { num: 41, q: "You need to turn right _______ the crossroads.", options: ["A. on","B. in","C. by","D. at"], ans: "D" },
+                { num: 42, q: "You should start by _______ the River Liffey, and stop to take selfies on the bridge.", options: ["A. cross","B. crossing","C. to cross","D. crosses"], ans: "B" },
+                { num: 43, q: "- \"_______ can I get to the bridge from here?\" - \"Just go straight on.\"", options: ["A. Why","B. What","C. When","D. How"], ans: "D" },
+                { num: 44, q: "_______ the bridge when you get there. You can see the shop in front of you.", options: ["A. Don't cross","B. Not cross","C. No cross","D. You not cross"], ans: "A" },
+                { num: 45, q: "_______ do you get to university every day, by bus or by motorbike?", options: ["A. What","B. Which","C. How","D. Why"], ans: "C" },
+                { num: 46, q: "They weren't happy with the usual ways of travelling and decided _______ something different.", options: ["A. find","B. to find","C. finding","D. to finding"], ans: "B" },
+                { num: 47, q: "He built his own plane and now he _______ to work.", options: ["A. flew","B. flying","C. fly","D. flies"], ans: "D" },
+                { num: 48, q: "He doesn't want _______ up the people in his village with his noisy plane.", options: ["A. to wake","B. wake","C. waking","D. to wakes"], ans: "A" },
+                { num: 49, q: "He arrives at the office early, so he usually _______ a parking space easily.", options: ["A. find","B. to find","C. finding","D. finds"], ans: "D" },
+                { num: 50, q: "I tried to video the wolf as it walked _______ my car.", options: ["A. out","B. through","C. past","D. away"], ans: "C" }
+              ]
+            },
+            {
+              id: "IV", title: "IV. Reading (1–15)", type: "mcq",
+              questions: [
+                { num: 1, q: "Morgan Lake started sport at the age of _______.", options: ["A. four","B. five","C. six","D. seven"], ans: "B" },
+                { num: 2, q: "When did Morgan Lake win the under-thirteen UK championship for the pentathlon?", options: ["A. in 1992","B. in 2009","C. in 2016","D. since 1992"], ans: "B" },
+                { num: 3, q: "(Re-wilding) Which of the following statements is TRUE?", options: ["A. Buildings with plants are cooler in the summer.","B. Buildings with plants are colder in the summer.","C. Plants makes the air quality worse.","D. 'Re-wilding' is not about helping animals."], ans: "A" },
+                { num: 4, q: "(Re-wilding) What can be inferred from the passage?", options: ["A. We shouldn't spend time in nature.","B. Growing plants on buildings makes them warm all year round.","C. More nature in the cities is good for our health.","D. 'Re-wilding' is an old idea."], ans: "C" },
+                { num: 5, q: "(Re-wilding) Which of the following statements is NOT TRUE?", options: ["A. People started to live in cities thousands of years ago.","B. Because cities get bigger, we lose more wild trees.","C. Introducing nature back into cities is not important.","D. Billions of people around the world live in cities now."], ans: "C" },
+                { num: 6, q: "(Singapore / Paris) Which of the following statements is TRUE?", options: ["A. In Singapore, flowers grow on top of buses.","B. Plants can't grow on tall buildings.","C. It isn't easy for people to find food and places to live.","D. You don't need to have a garden to plant flowers."], ans: "D" },
+                { num: 7, q: "How long does it take Hadrava to go to work by plane?", options: ["A. four minutes","B. fifteen minutes","C. seven minutes","D. more than seven minutes"], ans: "C" },
+                { num: 8, q: "Jamie Oliver's parents were _______.", options: ["A. teachers","B. chefs","C. runners","D. the owners of a pub"], ans: "D" },
+                { num: 9, q: "How long does it take Gabriel to go to work by boat?", options: ["A. one and a half hour","B. 19 minutes","C. less than 40 minutes","D. 40 minutes"], ans: "A" },
+                { num: 10, q: "Why does Gabriel Horchler row to work?", options: ["A. because he wants to save time","B. because the boat is slower than a car","C. because he likes the quiet and the sound of the water","D. because the boat is faster than a car"], ans: "C" },
+                { num: 11, q: "(Travelling in the city) How long does the airport metro take to the city centre?", options: ["A. 15 minutes","B. 24 minutes","C. 25 minutes","D. 8 minutes"], ans: "A" },
+                { num: 12, q: "(Travelling in the city) How much is a tourist bus ticket for adults?", options: ["A. £12","B. £8","C. £25","D. £15"], ans: "C" },
+                { num: 13, q: "(Travelling in the city) In which part of the city is the tourist area located?", options: ["A. south","B. centre","C. east","D. west"], ans: "B" },
+                { num: 14, q: "(Travelling in the city) How do many tourists visit the interesting places?", options: ["A. by metro","B. by boat","C. by tourist bus","D. on foot"], ans: "C" },
+                { num: 15, q: "(Travelling in the city) Which means of transport is NOT mentioned in the text?", options: ["A. ship","B. taxi","C. train","D. helicopter"], ans: "D" }
+              ]
+            },
+            {
+              id: "V", title: "V. Social English (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "What do you say to ask for directions to a supermarket?", options: ["A. Can you tell me the way to the nearest supermarket?","B. Do you live near a supermarket?","C. Is there a supermarket near your house?","D. Can you take me to a supermarket, please?"], ans: "A" },
+                { num: 2, q: "Which sentence can you use to give directions to a museum?", options: ["A. That museum is really interesting.","B. The museum opens at 8 a.m.","C. Go to the end of the road and turn left.","D. Can you tell me the way to the Museum of History?"], ans: "C" },
+                { num: 3, q: "- \"Excuse me! Can you show me the way to the city hall?\" - \"_______\"", options: ["A. Give me the direction to the city hall, please.","B. Should I take the bus to go to the city hall?","C. How long does it take to get to the city hall?","D. Go straight on, turn left at Park Street."], ans: "D" },
+                { num: 4, q: "- \"Which girl over there is Janice?\" - \"_______\"", options: ["A. Janice often wears a hat.","B. Janice is a student.","C. Janice is standing next to the window.","D. Janice likes reading books."], ans: "C" },
+                { num: 5, q: "- \"What does Tom like doing?\" - \"_______\"", options: ["A. He is tall.","B. He loves playing football.","C. He is wearing a blue shirt.","D. He goes to work by car."], ans: "B" },
+                { num: 6, q: "- \"What clothes is she wearing to class today?\" - \"_______\"", options: ["A. She's wearing a red dress.","B. She wears smart clothes.","C. She likes casual clothes.","D. What clothes does she sell?"], ans: "A" },
+                { num: 7, q: "- \"Who is your uncle in this photo?\" - \"_______\"", options: ["A. My uncle is wearing a hat.","B. My uncle wears a hat when he goes out.","C. My uncle likes telling jokes.","D. My uncle is a doctor."], ans: "A" },
+                { num: 8, q: "- \"When did it happen?\" - \"_______\"", options: ["A. in my house","B. not much","C. I felt so excited.","D. 2 years ago"], ans: "D" },
+                { num: 9, q: "- \"_______\" - \"I felt scared, but I took out my phone and tried to video the wolf.\"", options: ["A. What did you see?","B. What did you do after that?","C. Where did you go?","D. Who did you go with?"], ans: "B" },
+                { num: 10, q: "- \"How did you feel when you met him again?\" - \"_______\"", options: ["A. We chatted with each other for some time.","B. We had some drinks together.","C. He gave me a nice present.","D. I was really surprised."], ans: "D" }
+              ]
+            },
+            {
+              id: "VI", title: "VI. Writing (Part A: 1–5 & Part B: 6–10)", type: "writing",
+              questions: [
+                { part: "A", num: 1, prompt: "The pyramid / Egypt / old / than / Machu Picchu / Peru / ? /", ans: "Is the pyramid in Egypt older than Machu Picchu in Peru?" },
+                { part: "A", num: 2, prompt: "He / love / ride / bike / down / big / hill / . /", ans: "He loves riding his/ a bike down a big hill." },
+                { part: "A", num: 3, prompt: "How / he / go / work / every day / ? /", ans: "How does he go to work every day?" },
+                { part: "A", num: 4, prompt: "He / not / wear / tie / today / . /", ans: "He isn't wearing a tie today." },
+                { part: "A", num: 5, prompt: "Tony and Sarah / wait / bus / at the moment / . /", ans: "Tony and Sarah are waiting for a bus at the moment." },
+                { part: "B", num: 6, prompt: "John is 1.70 meters. Jonathan is 1.80 meters. → Jonathan _______________ than John.", ans: "is (10 centimeters) taller." },
+                { part: "B", num: 7, prompt: "Bicycles aren't as expensive as cars. → Cars _______________ bicycles.", ans: "are more expensive than" },
+                { part: "B", num: 8, prompt: "How do I get to the museum? → Can you _______________ the museum?", ans: "tell me the way to" },
+                { part: "B", num: 9, prompt: "Our old hotel room isn't as good as our new one. → Our new hotel room _______________ our old one.", ans: "is better than" },
+                { part: "B", num: 10, prompt: "I'd like to speak to Ms. Moore, please. → _______________ Ms. Moore, please?", ans: "Can/ Could I speak to" }
+              ]
+            },
+            {
+              id: "VII", title: "VII. Listening B (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "Where is Tom's sister, Denise, waiting?", options: ["A. in a car park","B. at a bus stop","C. in Tom's office","D. at a restaurant"], ans: "B" },
+                { num: 2, q: "What does Denise look like?", options: ["A. She has blonde hair.","B. She has straight black hair.","C. She has short hair.","D. She has curly brown hair."], ans: "D" },
+                { num: 3, q: "Why does Cha Huilan use a zip line to buy medicine for her mother?", options: ["A. The bridge is too weak.","B. The river is too wide.","C. The boat is more dangerous.","D. She can't drive."], ans: "C" },
+                { num: 4, q: "Why are there not many visitors to the villages?", options: ["A. It is difficult to use the zip line.","B. The villages are far away.","C. There are no hotels.","D. The weather is bad."], ans: "A" },
+                { num: 5, q: "Why is Clive calling Nikki?", options: ["A. to confirm her flight details","B. to inform her he is running late","C. to cancel her taxi booking","D. to ask about her luggage"], ans: "B" },
+                { num: 6, q: "What does Nikki look like?", options: ["A. She is short with curly hair.","B. She has short, brown hair.","C. She is tall with long, straight red hair.","D. She is wearing a blue jacket and jeans."], ans: "D" },
+                { num: 7, q: "What does the woman need to buy at the department store?", options: ["A. a new phone","B. a camera","C. a laptop","D. a phone charger"], ans: "C" },
+                { num: 8, q: "What does Sarah say about Ivan?", options: ["A. He lives on the ground floor of the building.","B. He works at the university and teaches engineering.","C. He is wearing a red jumper and black jeans.","D. He is a new neighbour at the dinner party."], ans: "B" },
+                { num: 9, q: "What is the purpose of the school fashion show?", options: ["A. to sell clothes","B. to showcase students' ideas for new clothes and styles","C. to learn about fashion history","D. to buy new clothes"], ans: "B" },
+                { num: 10, q: "What was the weather like on Sasha's first day at university?", options: ["A. cold and rainy","B. snowy and windy","C. warm and sunny","D. cloudy and cool"], ans: "C" }
+              ]
+            }
+          ]
+        },
+        unit7: {
+          name: "Unit 7 Review",
+          sections: [
+            {
+              id: "I", title: "I. Phonetics (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. odd","B. job","C. old","D. hot"], ans: "C" },
+                { num: 2, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. great","B. bread","C. steak","D. break"], ans: "B" },
+                { num: 3, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. future","B. actor","C. volunteer","D. hometown"], ans: "A" },
+                { num: 4, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. know","B. key","C. speaker","D. kill"], ans: "A" },
+                { num: 5, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. call","B. cook","C. comment","D. centre"], ans: "D" },
+                { num: 6, q: "Choose the word that is differently stressed from the others:", options: ["A. animal","B. beginning","C. document","D. interview"], ans: "B" },
+                { num: 7, q: "Choose the word that is differently stressed from the others:", options: ["A. professional","B. intelligent","C. traditional","D. fashionable"], ans: "D" },
+                { num: 8, q: "Choose the word that is differently stressed from the others:", options: ["A. company","B. customer","C. assistant","D. quality"], ans: "C" },
+                { num: 9, q: "Choose the word that is differently stressed from the others:", options: ["A. manage","B. depend","C. pronounce","D. discuss"], ans: "A" },
+                { num: 10, q: "Choose the word that is differently stressed from the others:", options: ["A. scientist","B. manager","C. hairdresser","D. volunteer"], ans: "D" }
+              ]
+            },
+            {
+              id: "II", title: "II. Vocabulary (1–50)", type: "mcq",
+              questions: [
+                { num: 1, q: "As part of my job, I have to _______ reports on the company's financial performance every quarter.", options: ["A. write","B. drive","C. draw","D. play"], ans: "A" },
+                { num: 2, q: "We need someone who can _______ this document into English for our overseas partners.", options: ["A. read","B. tell","C. express","D. translate"], ans: "D" },
+                { num: 3, q: "His passion for music led him to learn multiple musical _______ like the guitar, drums, and violin.", options: ["A. institutions","B. instruments","C. ingredients","D. instructions"], ans: "B" },
+                { num: 4, q: "Bronwyn can _______ very fast. She writes fifty words a minute.", options: ["A. read","B. fix","C. walk","D. type"], ans: "D" },
+                { num: 5, q: "You can only do this job if you can _______ a lorry.", options: ["A. play","B. do","C. drive","D. run"], ans: "C" },
+                { num: 6, q: "They asked me to _______ a poster for their new campaign.", options: ["A. design","B. play","C. arrange","D. drive"], ans: "A" },
+                { num: 7, q: "We are looking for someone who can _______ three musical instruments.", options: ["A. work","B. play","C. ride","D. sing"], ans: "B" },
+                { num: 8, q: "James doesn't mind giving presentations. He's always _______ in front of people.", options: ["A. serious","B. stressed","C. relaxed","D. scared"], ans: "C" },
+                { num: 9, q: "My daughter is really good with _______. She wants to be a vet when she's older.", options: ["A. animals","B. computers","C. trees","D. reports"], ans: "A" },
+                { num: 10, q: "To be a shop assistant you need to _______ well with other people.", options: ["A. study","B. help","C. make","D. work"], ans: "D" },
+                { num: 11, q: "Mrs. Ryan has difficulty in _______ people's name.", options: ["A. repairing","B. remembering","C. talking","D. speaking"], ans: "B" },
+                { num: 12, q: "The technician was called to _______ the broken air conditioner.", options: ["A. fix","B. look","C. adapt","D. cause"], ans: "A" },
+                { num: 13, q: "His secretary had to _______ a lot of documents to hand out to workshop attendees.", options: ["A. book","B. reserve","C. inform","D. print"], ans: "D" },
+                { num: 14, q: "Every morning, as soon as she gets to work, she _______ coffee or tea for her colleagues.", options: ["A. does","B. makes","C. produces","D. drinks"], ans: "B" },
+                { num: 15, q: "As a(n) _______, she is seated for much of the day and has few opportunities for activity.", options: ["A. shop assistant","B. police officer","C. office worker","D. flight attendant"], ans: "C" },
+                { num: 16, q: "Maria works as a _______. She specializes in converting documents from English to Spanish.", options: ["A. transfer","B. translator","C. transctor","D. transmitter"], ans: "B" },
+                { num: 17, q: "Do Manh Cuong, who is a talented _______, is the author of a lot of exclusive collections.", options: ["A. fashion designer","B. refuse collector","C. air controller","D. sales representative"], ans: "A" },
+                { num: 18, q: "Chris, you're a nurse, so can I ask your _______ opinion on bandaging ankles?", options: ["A. amateur","B. additional","C. professional","D. worthless"], ans: "C" },
+                { num: 19, q: "Where do you _______ new words in English? On a computer, phone or in a dictionary?", options: ["A. turn on","B. look after","C. take up","D. look up"], ans: "D" },
+                { num: 20, q: "Mary wants to _______ her job because her salary is rather low.", options: ["A. take up","B. pick up","C. give up","D. look up"], ans: "C" },
+                { num: 21, q: "Do you usually _______ your mobile phone during the lesson or is it always on?", options: ["A. turn off","B. take off","C. clear off","D. go off"], ans: "A" },
+                { num: 22, q: "When she was young, she had to _______ her younger brother while their parents were away.", options: ["A. look after","B. look for","C. give up","D. take over"], ans: "A" },
+                { num: 23, q: "She bent down to _______ the book that had fallen on the floor.", options: ["A. give away","B. pick up","C. look down","D. take after"], ans: "B" },
+                { num: 24, q: "Well, today most of us are _______ the woods and cutting the grass.", options: ["A. doing up","B. looking up","C. turning on","D. cleaning up"], ans: "D" },
+                { num: 25, q: "At weekends, the residents sweep the streets together to keep them free from _______.", options: ["A. rubbish","B. beauty","C. attraction","D. solution"], ans: "A" },
+                { num: 26, q: "I'm good at sports. I'd like to _______ sports to people of all ages.", options: ["A. learn","B. work","C. teach","D. play"], ans: "C" },
+                { num: 27, q: "We usually have events to _______ people together, like football matches.", options: ["A. carry","B. organize","C. make","D. bring"], ans: "D" },
+                { num: 28, q: "Every Saturday, volunteers gather to _______ food to homeless people.", options: ["A. enjoy","B. serve","C. consume","D. buy"], ans: "B" },
+                { num: 29, q: "I don't have a mobile phone at the moment, can you call me on my _______.", options: ["A. landline","B. automation","C. home","D. office"], ans: "A" },
+                { num: 30, q: "Yesterday, she was too tired while working, so she accidentally _______ one of her files.", options: ["A. discovered","B. deleted","C. designed","D. destroyed"], ans: "B" },
+                { num: 31, q: "The customer service hotline uses _______ messages to guide callers.", options: ["A. audible","B. visual","C. automated","D. written"], ans: "C" },
+                { num: 32, q: "She has a deep passion for _______ and loves capturing stunning images.", options: ["A. photography","B. charity","C. community","D. science"], ans: "A" },
+                { num: 33, q: "We attended a fantastic _______ at the theatre last night, where the band played hits.", options: ["A. movie","B. music","C. play","D. concert"], ans: "D" },
+                { num: 34, q: "Please don't _______ me before five because I work until then.", options: ["A. call","B. wait","C. stay","D. miss"], ans: "A" },
+                { num: 35, q: "I tried to _______ him at his office, but he wasn't in.", options: ["A. find","B. hear","C. contact","D. communicate"], ans: "C" },
+                { num: 36, q: "She _______ hard for the race, sometimes running 60 miles a week.", options: ["A. made","B. trained","C. spent","D. held"], ans: "B" },
+                { num: 37, q: "Just _______ a message to 9813 with the words OFFER21 for more information.", options: ["A. delete","B. erase","C. transport","D. send"], ans: "D" },
+                { num: 38, q: "The new _______ centre in town offers yoga, basketball, badminton and tennis.", options: ["A. shopping","B. leisure","C. emergency","D. trade"], ans: "B" },
+                { num: 39, q: "Please leave a _______ after the beep, and I'll get back to you soon.", options: ["A. message","B. report","C. document","D. receipt"], ans: "A" },
+                { num: 40, q: "After swimming, it's essential to use a good _______ to prevent hair damage.", options: ["A. contributor","B. construction","C. conception","D. conditioner"], ans: "D" },
+                { num: 41, q: "It's essential to raise awareness of protecting the environment to save our _______.", options: ["A. system","B. possession","C. furniture","D. planet"], ans: "D" },
+                { num: 42, q: "Everyday, he picks up pizzas, _______ them to customers and collects money.", options: ["A. makes","B. rides","C. delivers","D. pays"], ans: "C" },
+                { num: 43, q: "She has a good memory. She can _______ the names of all students.", options: ["A. speak","B. remember","C. talk","D. find"], ans: "B" },
+                { num: 44, q: "The manager offered the _______ a free dessert to apologize for slow service.", options: ["A. customer","B. waiter","C. receptionist","D. cashier"], ans: "A" },
+                { num: 45, q: "After considering carefully, he decided to _______ a new job.", options: ["A. take off","B. turn up","C. look for","D. get at"], ans: "C" },
+                { num: 46, q: "She is in a meeting at present, but I will tell you as soon as she becomes _______.", options: ["A. busy","B. likely","C. single","D. available"], ans: "D" },
+                { num: 47, q: "She's _______ to Australia tomorrow after six months in Europe.", options: ["A. returning","B. bringing","C. recalling","D. attending"], ans: "A" },
+                { num: 48, q: "Yesterday morning, the traffic was _______. I was an hour late for work.", options: ["A. wonderful","B. terrible","C. effective","D. terrific"], ans: "B" },
+                { num: 49, q: "This restaurant is always crowded. It is advisable to _______ the table in advance.", options: ["A. enroll","B. explore","C. book","D. share"], ans: "C" },
+                { num: 50, q: "Although the weather was gloomy, the view from the summit was still _______.", options: ["A. magnificent","B. average","C. disappointing","D. particular"], ans: "A" }
+              ]
+            },
+            {
+              id: "III", title: "III. Grammar (1–50)", type: "mcq",
+              questions: [
+                { num: 1, q: "Can you take me to _______ airport tomorrow?", options: ["A. a","B. an","C. the","D. X"], ans: "C" },
+                { num: 2, q: "I usually leave _______ work at 6 p.m.", options: ["A. a","B. an","C. the","D. X"], ans: "D" },
+                { num: 3, q: "I was born in _______ 1990s.", options: ["A. the","B. a","C. an","D. some"], ans: "A" },
+                { num: 4, q: "Maria wants to be _______ artist.", options: ["A. a","B. an","C. the","D. X"], ans: "B" },
+                { num: 5, q: "Yesterday I had _______ really busy day at _______ work.", options: ["A. a/ the","B. a/ X","C. an/ X","D. the/ a"], ans: "B" },
+                { num: 6, q: "We had _______ meeting in _______ morning last Friday.", options: ["A. a/ the","B. a/ X","C. an/ X","D. the/ a"], ans: "A" },
+                { num: 7, q: "I went home by _______ bus, but _______ bus was late.", options: ["A. a/ the","B. a/ X","C. an/ X","D. X/ the"], ans: "D" },
+                { num: 8, q: "Do you like _______ fruit? Would you like _______ apple or _______ pear?", options: ["A. a/ the/ a","B. X/ an/ a","C. an/ a/ the","D. X/ the/ a"], ans: "B" },
+                { num: 9, q: "We live in _______ city centre, next to _______ main square.", options: ["A. a/ the","B. the/ a","C. the/ X","D. the/ the"], ans: "D" },
+                { num: 10, q: "They went on _______ foot because it was _______ lovely day.", options: ["A. a/ the","B. a/ X","C. an/ X","D. X/ a"], ans: "D" },
+                { num: 11, q: "Excuse me, how do I get to _______ railway station?", options: ["A. the","B. a","C. an","D. some"], ans: "A" },
+                { num: 12, q: "I learn many things on _______ internet.", options: ["A. a","B. an","C. the","D. X"], ans: "C" },
+                { num: 13, q: "Is there _______ electronics shop in town? I've got _______ problem.", options: ["A. a/ an","B. an/ a","C. the/ the","D. an/ the"], ans: "B" },
+                { num: 14, q: "Lan is _______ most hard-working student in my class.", options: ["A. a","B. an","C. the","D. X"], ans: "C" },
+                { num: 15, q: "I check my e-mail twice _______ day.", options: ["A. a","B. an","C. the","D. X"], ans: "A" },
+                { num: 16, q: "These two things are _______ same.", options: ["A. a","B. an","C. the","D. X"], ans: "C" },
+                { num: 17, q: "He's on _______ phone at _______ moment.", options: ["A. a/ the","B. the/ a","C. the/ X","D. the/ the"], ans: "D" },
+                { num: 18, q: "The weather _______ bad now. It _______ here.", options: ["A. being/ is raining","B. is/ rains","C. is/ is raining","D. be/ rains"], ans: "C" },
+                { num: 19, q: "He _______ a suit! He _______ looking good!", options: ["A. wears/ likes","B. is wearing/ is liking","C. is wearing/ like","D. is wearing/ likes"], ans: "D" },
+                { num: 20, q: "I usually _______ to work at 9.00 and we _______ a coffee at 10.30.", options: ["A. gets/ have","B. get/ having","C. get/ have","D. am getting/ have"], ans: "C" },
+                { num: 21, q: "What language _______ Maria _______ now? Is it Spanish?", options: ["A. is/ speaking","B. does/ speak","C. do/ speak","D. are/ speaking"], ans: "A" },
+                { num: 22, q: "- How many languages _______ she _______? - Five.", options: ["A. is/ speaking","B. does/ speak","C. do/ speak","D. are/ speaking"], ans: "A" },
+                { num: 23, q: "Look! There's Mr. Jordan. Where _______?", options: ["A. is he going","B. does he go","C. he goes","D. he's going"], ans: "B" },
+                { num: 24, q: "Listen! I can't _______ at the moment. I _______ breakfast.", options: ["A. speaking/ have","B. speak/ am having","C. am speaking/ have","D. speaking/ having"], ans: "D" },
+                { num: 25, q: "I work in an office but today I _______ from home.", options: ["A. is working","B. are working","C. am working","D. work"], ans: "C" },
+                { num: 26, q: "He doesn't usually drive to work but this morning he _______ by car.", options: ["A. is going","B. goes","C. go","D. are going"], ans: "A" },
+                { num: 27, q: "My dad hardly ever _______ but tonight he _______ pasta.", options: ["A. cook/ is making","B. cooks/ is making","C. cooks/ makes","D. is cooking/ makes"], ans: "B" },
+                { num: 28, q: "I _______ this text message.", options: ["A. am not understanding","B. don't understand","C. doesn't understand","D. are not understanding"], ans: "B" },
+                { num: 29, q: "What is Charlie _______ upstairs?", options: ["A. doing","B. does","C. do","D. to do"], ans: "A" },
+                { num: 30, q: "Can I call you back? We _______ dinner at the moment.", options: ["A. have","B. is having","C. are having","D. has"], ans: "C" },
+                { num: 31, q: "She _______ T-shirts and _______ them online.", options: ["A. is making/ is selling","B. is making/ sells","C. make/ sell","D. makes/ sells"], ans: "D" },
+                { num: 32, q: "At the moment, her T-shirts are very popular and lots of people _______ them.", options: ["A. buy","B. buys","C. is buying","D. are buying"], ans: "D" },
+                { num: 33, q: "I _______ lunch. Would you like to eat with me?", options: ["A. is making","B. am making","C. makes","D. make"], ans: "B" },
+                { num: 34, q: "Just a moment. He _______ to a client on the phone.", options: ["A. is speaking","B. am speaking","C. speak","D. speaks"], ans: "A" },
+                { num: 35, q: "Nadia usually _______ to the gym in the evening but today she _______ before breakfast.", options: ["A. goes/ is going","B. go/ is going","C. is going/ goes","D. are going/ goes"], ans: "A" },
+                { num: 36, q: "Caracas _______ the busiest city in Venezuela. It also _______ the best salsa clubs!", options: ["A. is/ have","B. are/ have","C. are/ has","D. is/ has"], ans: "D" },
+                { num: 37, q: "I don't want _______ alone anymore. I'd like _______ with other people.", options: ["A. work/ work","B. to work/ to work","C. work/ to work","D. to work/ working"], ans: "B" },
+                { num: 38, q: "At the moment, I am learning _______ Spanish in the evening.", options: ["A. to speak","B. speak","C. speaking","D. speaks"], ans: "A" },
+                { num: 39, q: "Can you _______ a minute? I need _______ Sam.", options: ["A. wait/ call","B. to wait/ to call","C. wait/ to call","D. waiting/ calling"], ans: "C" },
+                { num: 40, q: "I'd like _______ and see you late, if that's OK.", options: ["A. coming","B. to come","C. come","D. comes"], ans: "B" },
+                { num: 41, q: "I'd love _______ that film tonight.", options: ["A. to see","B. see","C. seeing","D. sees"], ans: "A" },
+                { num: 42, q: "I don't like _______ in an office all day, so I _______ to work outside.", options: ["A. to be/ want","B. to be/ wants","C. being/ wants","D. being/ want"], ans: "D" },
+                { num: 43, q: "Let's _______ a romantic film on TV tonight.", options: ["A. watching","B. to watch","C. watch","D. watches"], ans: "C" },
+                { num: 44, q: "Please _______ each other about yourselves and one thing you want _______.", options: ["A. tell/ learn","B. tell/ to learn","C. tells/ learning","D. telling/ learning"], ans: "B" },
+                { num: 45, q: "I study Geography and I like _______ about the planet.", options: ["A. learning","B. to learning","C. learn","D. learns"], ans: "A" },
+                { num: 46, q: "Would you like _______ a wedding photographer?", options: ["A. become","B. becoming","C. to become","D. to becoming"], ans: "C" },
+                { num: 47, q: "I learnt _______ when I was twenty.", options: ["A. to drive","B. driving","C. drive","D. drives"], ans: "A" },
+                { num: 48, q: "Thank you for _______. We are having more orders than usual.", options: ["A. to wait","B. waiting","C. wait","D. waits"], ans: "B" },
+                { num: 49, q: "I am currently trying _______ the guitar, as a hobby.", options: ["A. learn","B. learns","C. learning","D. to learn"], ans: "D" },
+                { num: 50, q: "I _______ in Oxford at the moment. I'm learning English because I need _______ it in my job.", options: ["A. am working/ to use","B. works/ use","C. working/ using","D. work/ to use"], ans: "A" }
+              ]
+            },
+            {
+              id: "IV", title: "IV. Reading (1–15)", type: "mcq",
+              questions: [
+                { num: 1, q: "What should you do before you ride a bike?", options: ["A. deliver your food","B. eat something","C. do exercise","D. work outside"], ans: "B" },
+                { num: 2, q: "Which statement is NOT true about the job?", options: ["A. The salary is good.","B. You need to work well with people.","C. You can't usually work outside.","D. You need to learn new skills."], ans: "D" },
+                { num: 3, q: "Where does Maria's partner come from?", options: ["A. Madrid","B. Spain","C. Oxford","D. Scotland"], ans: "D" },
+                { num: 4, q: "Which following statement is NOT true? (János)", options: ["A. János had good computer skills.","B. János liked his boss.","C. János could fix some customers' problems.","D. János was 24 years old when he got a new job."], ans: "B" },
+                { num: 5, q: "What did the writer do in his/her first evening in London?", options: ["A. He/She went sightseeing.","B. He/She went for a walk.","C. He/She went on an exciting night tour.","D. He/She stayed in the hotel."], ans: "D" },
+                { num: 6, q: "What did Chang do on her first day evening in London?", options: ["A. She rested in the hotel.","B. She went sightseeing.","C. She went for a walk.","D. She went on a night tour."], ans: "A" },
+                { num: 7, q: "Teens who use their smart phones a lot _______.", options: ["A. do homework better","B. send texts to their friends faster","C. find it easy to study","D. may have headaches"], ans: "D" },
+                { num: 8, q: "The writer believes that most teens can answer calls or texts _______.", options: ["A. every time they feel sad","B. all the time","C. when they have a problem","D. until they go to bed"], ans: "B" },
+                { num: 9, q: "The writer's advice is to _______.", options: ["A. check the information about your hotel carefully before you book","B. find a good place to park your car","C. take a map of the city with you","D. phone the station"], ans: "A" },
+                { num: 10, q: "The writer had to pay a lot of money for _______.", options: ["A. a hotel room","B. parking","C. train tickets","D. a street map"], ans: "B" },
+                { num: 11, q: "Who is learning a new skill now?", options: ["A. Ruth","B. William","C. Karl","D. Preeti"], ans: "D" },
+                { num: 12, q: "Which language does Ruth intend to learn?", options: ["A. Chinese","B. Mexican","C. Spanish","D. English"], ans: "C" },
+                { num: 13, q: "What does William need first?", options: ["A. to learn to drive","B. to buy a car","C. to borrow some money","D. to find a job"], ans: "D" },
+                { num: 14, q: "Why does Preeti want to learn to cook new dishes?", options: ["A. to move to another country","B. to make her mother surprised","C. to teach her parents","D. to improve her low cooking skills"], ans: "B" },
+                { num: 15, q: "What is true about Yuko?", options: ["A. tried to learn something hard","B. wants to be in nature","C. wants to do a skill better","D. wants to meet new people"], ans: "B" }
+              ]
+            },
+            {
+              id: "V", title: "V. Social English (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "Which sentence can you use to answer the phone?", options: ["A. Hello, how are you today?","B. Hello, this is Ocean Company.","C. Hello, I've got some questions.","D. Hello, I work for Ocean Company."], ans: "B" },
+                { num: 2, q: "Which sentence can you use to ask about the opening and closing times of a swimming pool?", options: ["A. Could you tell me the opening and closing times, please?","B. I have some information about the opening and closing times.","C. I'm calling to tell you about the opening and closing times.","D. Let me check the opening and closing times, please."], ans: "A" },
+                { num: 3, q: "Which sentence can you use when you want the other person on the phone to repeat his information?", options: ["A. Sorry, you don't hear me clearly.","B. Sorry, do you know the information?","C. Sorry, can I repeat the information?","D. Sorry, could you say that again?"], ans: "D" },
+                { num: 4, q: "Which sentence can you use when you want the other person on the phone to wait?", options: ["A. I'll hold on a minute.","B. Will they hold on a minute?","C. Could you hold on a minute?","D. You'll hold on a minute, please."], ans: "C" },
+                { num: 5, q: "Which sentence can you use when you want to apologize for a problem?", options: ["A. I'm sorry about that.","B. Let's apologize for that.","C. I'm sorry to hear that.","D. Let's say sorry."], ans: "A" },
+                { num: 6, q: "Which question can you use when you ask the caller about the reason for the call in a polite way?", options: ["A. What would you like to know?","B. What information do you have?","C. Why are you calling?","D. What makes you call us?"], ans: "A" },
+                { num: 7, q: "Which sentence can you use to end the call?", options: ["A. Just a moment, please.","B. I'm calling about swimming lessons.","C. How can I help you?","D. Thank you for calling."], ans: "D" },
+                { num: 8, q: "- \"Would you like to go out for dinner tonight?\" - \"_______\"", options: ["A. Dinner is good.","B. I'd love to.","C. I wouldn't.","D. Yes, I like it."], ans: "B" },
+                { num: 9, q: "- \"How much do you speak English at home?\" - \"_______\"", options: ["A. Very fast.","B. Really slowly.","C. Not a lot.","D. Quite well."], ans: "C" },
+                { num: 10, q: "- \"Can you cook?\" - \"_______\"", options: ["A. Yes, he can cook.","B. Yes, my friends cook quite well.","C. Yes, I can, but not very well.","D. Yes, my mother is a great cook."], ans: "C" }
+              ]
+            },
+            {
+              id: "VI", title: "VI. Writing (Part A: 1–5 & Part B: 6–10)", type: "writing",
+              questions: [
+                { part: "A", num: 1, prompt: "My sister / do / homework / at / moment / . /", ans: "My sister is doing her/the homework at the moment." },
+                { part: "A", num: 2, prompt: "He / often / wear / suit / at work / but today / he / wear / jeans / T-shirt / . /", ans: "He often wears a suit at work but today he is wearing jeans and a T-shirt." },
+                { part: "A", num: 3, prompt: "Anna / looked / my dog / while / I / be / holiday / . /", ans: "Anna looked after my dog while I was on holiday." },
+                { part: "A", num: 4, prompt: "I / normally / work / office / but today / I / work / from home / . /", ans: "I normally work in an office but today I am working from home." },
+                { part: "A", num: 5, prompt: "Would / you / like / come / dinner / weekend / ? /", ans: "Would you like to come for dinner this weekend/ at the weekend?" },
+                { part: "B", num: 6, prompt: "I take photos with my smart phone. → I use _______________ photos.", ans: "my smart phone to take" },
+                { part: "B", num: 7, prompt: "He likes reading books in his free time. → He is _______________ in his free time.", ans: "interested in reading books" },
+                { part: "B", num: 8, prompt: "I'm phoning to ask about the opening and closing times. → Could you _______________ the opening and closing times?", ans: "give me (some) information about / tell me" },
+                { part: "B", num: 9, prompt: "What do you want to know? → What would _______________ know?", ans: "you like to" },
+                { part: "B", num: 10, prompt: "I want to finish work at three today. → I am _______________ at three today.", ans: "planning to finish work" }
+              ]
+            },
+            {
+              id: "VII", title: "VII. Listening B (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "What does the second person often do in his job?", options: ["A. He always closes his eyes.","B. He finishes work early.","C. He works alone.","D. He works from early in the morning to late at night."], ans: "D" },
+                { num: 2, q: "What does she do on weekdays?", options: ["A. She trains the local girls' football team.","B. She works as an office worker.","C. She plays football with other girls.","D. She makes plans for big games."], ans: "B" },
+                { num: 3, q: "Why isn't he growing anything at the moment?", options: ["A. Because he is busy picking rubbish.","B. Because he never plants trees on Saturday.","C. Because January is too cold to plant trees.","D. Because he is teaching now."], ans: "C" },
+                { num: 4, q: "How much is a ticket for the 8.55p.m showing?", options: ["A. £10","B. £10.30","C. £11","D. £12.30"], ans: "D" },
+                { num: 5, q: "What kind of information does Ricardo not mention in his introduction?", options: ["A. his age","B. his job","C. his hobby","D. his country"], ans: "A" },
+                { num: 6, q: "Why is she learning English?", options: ["A. to become a Spanish teacher","B. to be an English teacher","C. to become a shop assistant","D. to be a photographer"], ans: "A" },
+                { num: 7, q: "What does she do in her normal job?", options: ["A. She goes to different places.","B. She works in the office all day.","C. She picks up rubbish.","D. She goes to the office on Mondays."], ans: "B" },
+                { num: 8, q: "What does he do on Friday?", options: ["A. He works with elephants.","B. He teaches English and Business.","C. He goes to an international business school.","D. He goes on holiday."], ans: "A" },
+                { num: 9, q: "When you call Mills Leisure Centre, what number do you press to register a class?", options: ["A. 1","B. 2","C. 3","D. 4"], ans: "C" },
+                { num: 10, q: "What was János' new job?", options: ["A. a driver","B. a delivery man","C. a shop assistant","D. a manager"], ans: "B" }
+              ]
+            }
+          ]
+        },
+        unit8: {
+          name: "Unit 8 Review",
+          sections: [
+            {
+              id: "I", title: "I. Phonetics (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. coast","B. computer","C. culture","D. centre"], ans: "D" },
+                { num: 2, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. coffee","B. organise","C. postcard","D. podcast"], ans: "C" },
+                { num: 3, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. without","B. their","C. birthday","D. these"], ans: "C" },
+                { num: 4, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. tried","B. organised","C. travelled","D. worked"], ans: "D" },
+                { num: 5, q: "Choose the word whose underlined part is pronounced differently:", options: ["A. apologise","B. print","C. lift","D. bill"], ans: "A" },
+                { num: 6, q: "Choose the word that is differently stressed from the others:", options: ["A. amazing","B. dangerous","C. brilliant","D. organized"], ans: "A" },
+                { num: 7, q: "Choose the word that is differently stressed from the others:", options: ["A. continent","B. questionnaire","C. sightseeing","D. passenger"], ans: "B" },
+                { num: 8, q: "Choose the word that is differently stressed from the others:", options: ["A. memory","B. explorer","C. equipment","D. staycation"], ans: "A" },
+                { num: 9, q: "Choose the word that is differently stressed from the others:", options: ["A. academy","B. facility","C. expedition","D. photography"], ans: "C" },
+                { num: 10, q: "Choose the word that is differently stressed from the others:", options: ["A. palace","B. planet","C. luggage","D. mistake"], ans: "D" }
+              ]
+            },
+            {
+              id: "II", title: "II. Vocabulary (1–50)", type: "mcq",
+              questions: [
+                { num: 1, q: "The king and queen live in a grand _______ that has many rooms and beautiful gardens.", options: ["A. palace","B. tent","C. hut","D. cabin"], ans: "A" },
+                { num: 2, q: "A _______ is a large strong building, built in the past to protect people inside.", options: ["A. villa","B. hotel","C. castle","D. resort"], ans: "C" },
+                { num: 3, q: "There is a palace at the _______ of the hill. You can see the ocean from up there.", options: ["A. tip","B. top","C. head","D. terrace"], ans: "B" },
+                { num: 4, q: "How do you _______ with your friends or family while you are on holiday?", options: ["A. speak","B. say","C. call","D. communicate"], ans: "D" },
+                { num: 5, q: "What is the best place to _______ in Hoi An?", options: ["A. stay","B. get","C. do","D. take"], ans: "A" },
+                { num: 6, q: "The family decided to _______ a boat trip and do some snorkeling.", options: ["A. do","B. see","C. take","D. go"], ans: "C" },
+                { num: 7, q: "After a long flight, they loved nothing more than _______ on the beach.", options: ["A. relaxing","B. working","C. cooking","D. running"], ans: "A" },
+                { num: 8, q: "When you go on holiday, which do you _______, a small island or a big city?", options: ["A. have","B. prefer","C. join","D. use"], ans: "B" },
+                { num: 9, q: "We loved our holiday in Spain. We had a _______ time there.", options: ["A. comfortable","B. convenient","C. difficult","D. wonderful"], ans: "D" },
+                { num: 10, q: "The hotel is located right on the _______, offering beautiful views of the ocean.", options: ["A. forest","B. desert","C. coast","D. city"], ans: "C" },
+                { num: 11, q: "Tropical rain _______ used to cover 10% of the Earth's surface.", options: ["A. forests","B. lakes","C. seas","D. ponds"], ans: "A" },
+                { num: 12, q: "One of the very large areas of sea on the Earth's surface is called _______.", options: ["A. river","B. ocean","C. stream","D. lake"], ans: "B" },
+                { num: 13, q: "Mary wants to _______ a salsa class when she is in Colombia.", options: ["A. make","B. do","C. learn","D. use"], ans: "B" },
+                { num: 14, q: "Last summer we _______ on an organised tour of Shangrila and Lijang.", options: ["A. went","B. did","C. took","D. joined"], ans: "A" },
+                { num: 15, q: "My friend is a local _______. His job is to take tourists around Hanoi.", options: ["A. chef","B. assistant","C. guide","D. translator"], ans: "C" },
+                { num: 16, q: "Let's _______ the shops. They sell so many beautiful locally made products.", options: ["A. sell out","B. check out","C. move around","D. look around"], ans: "D" },
+                { num: 17, q: "They all _______ photos of every place they visited in China.", options: ["A. did","B. made","C. took","D. scanned"], ans: "C" },
+                { num: 18, q: "When you are in Hanoi, you should _______ some of the local food.", options: ["A. try","B. taste","C. sip","D. take"], ans: "A" },
+                { num: 19, q: "If you need information about hotels, you can _______ this app. It is free.", options: ["A. buy","B. use","C. scan","D. call"], ans: "B" },
+                { num: 20, q: "She has an appointment at the _______ this afternoon to get her hair done.", options: ["A. hairdresser's","B. gift shop","C. ballroom","D. gym"], ans: "A" },
+                { num: 21, q: "When Sarah arrived at the hotel, the receptionist greeted her and _______ her in.", options: ["A. signed","B. booked","C. ordered","D. checked"], ans: "D" },
+                { num: 22, q: "I called room service to order some _______.", options: ["A. towels","B. food","C. luggage","D. maps"], ans: "B" },
+                { num: 23, q: "The receptionist asked me for my _______ when I arrived at the hotel.", options: ["A. luggage","B. reservation","C. room key","D. checkout"], ans: "B" },
+                { num: 24, q: "Before you leave the hotel, don't forget to pay your _______ and return your key.", options: ["A. debt","B. fee","C. luggage","D. bill"], ans: "D" },
+                { num: 25, q: "If you have valuable items, you can keep them in the digital _______ in your room.", options: ["A. safe","B. minibar","C. wardrobe","D. drawer"], ans: "A" },
+                { num: 26, q: "If you arrive early, you can _______ your luggage at the hotel.", options: ["A. book","B. scale","C. check","D. leave"], ans: "C" },
+                { num: 27, q: "Before leaving for the airport, print out your _______ at the business center.", options: ["A. boarding pass","B. bill","C. tip","D. reservation"], ans: "A" },
+                { num: 28, q: "All the rooms in the hotel are _______ tomorrow, so we'll find another hotel.", options: ["A. cleaned","B. booked","C. built","D. checked"], ans: "B" },
+                { num: 29, q: "I travel alone, so I book _______ to save money.", options: ["A. a suite","B. a double room","C. a single room","D. a twin room"], ans: "C" },
+                { num: 30, q: "The most important thing for me is free and strong _______ in the hotel.", options: ["A. breakfast","B. wifi","C. air conditioning","D. light"], ans: "B" },
+                { num: 31, q: "At the end of your stay at a hotel, you normally have to _______ out by midday.", options: ["A. get","B. leave","C. go","D. check"], ans: "D" },
+                { num: 32, q: "The place in a hotel where people go when they first arrive is the _______.", options: ["A. reception","B. hall","C. terrace","D. balcony"], ans: "A" },
+                { num: 33, q: "The hotel's new _______ offers many treatments and therapies.", options: ["A. pool","B. restaurant","C. spa","D. gym"], ans: "C" },
+                { num: 34, q: "You get free use of all the hotel's _______ including the swimming pool and gym.", options: ["A. room service","B. facilities","C. transfer","D. internet"], ans: "B" },
+                { num: 35, q: "Our hotel room has a _______ that looks out over the swimming pool.", options: ["A. balcony","B. safe","C. minibar","D. roof"], ans: "A" },
+                { num: 36, q: "A room that contains two single beds is called a _______.", options: ["A. double room","B. standard room","C. single room","D. twin room"], ans: "D" },
+                { num: 37, q: "We'd like a room with a _______ of the sea.", options: ["A. look","B. view","C. face","D. watch"], ans: "B" },
+                { num: 38, q: "The hotel has got a large _______, so we can leave our car free of charge.", options: ["A. car pool","B. car park","C. lobby","D. station"], ans: "B" },
+                { num: 39, q: "We would like to remind all our _______ to leave their keys at reception.", options: ["A. guests","B. receptionist","C. passengers","D. bellmen"], ans: "A" },
+                { num: 40, q: "Never leave your _______ unattended when you are travelling.", options: ["A. room","B. luggage","C. seat","D. space"], ans: "B" },
+                { num: 41, q: "Rooms are often _______ during the week, but fully booked at weekends.", options: ["A. free","B. open","C. blank","D. available"], ans: "D" },
+                { num: 42, q: "They have made a(n) _______ for a wake-up call for tomorrow 7 am.", options: ["A. bed","B. room","C. request","D. apology"], ans: "C" },
+                { num: 43, q: "For young people, traveling solo is really a _______ experience.", options: ["A. life-changing","B. life-making","C. life-coaching","D. life-threatening"], ans: "A" },
+                { num: 44, q: "The group stopped at the top of the hill to admire the awesome _______.", options: ["A. trip","B. scenery","C. expedition","D. experience"], ans: "B" },
+                { num: 45, q: "We did some _______ in Paris. We visited the Louvre and the Eiffel Tower.", options: ["A. travelling","B. sightseeing","C. exploring","D. walking"], ans: "B" },
+                { num: 46, q: "They had to take the _______ down to the restaurant on the ground floor.", options: ["A. stairs","B. flight","C. lift","D. steps"], ans: "C" },
+                { num: 47, q: "That is the most expensive _______ in the city. Houses cost a lot there.", options: ["A. area","B. corner","C. park","D. garden"], ans: "A" },
+                { num: 48, q: "An area of a country protected for its natural beauty is called _______.", options: ["A. national bank","B. national park","C. world wonder","D. heritage"], ans: "B" },
+                { num: 49, q: "We often go walking in the _______ on Sundays to see trees and birds.", options: ["A. cinema","B. sports center","C. museum","D. forest"], ans: "D" },
+                { num: 50, q: "There is a peaceful big _______ in the middle of the city.", options: ["A. park","B. pool","C. garage","D. mall"], ans: "A" }
+              ]
+            },
+            {
+              id: "III", title: "III. Grammar (1–50)", type: "mcq",
+              questions: [
+                { num: 1, q: "I think going by taxi is _______ when you want to travel in a city.", options: ["A. the quicker","B. the quickest","C. quicker","D. quickest"], ans: "B" },
+                { num: 2, q: "What is _______ time to visit your hometown?", options: ["A. good","B. better","C. the best","D. the better"], ans: "C" },
+                { num: 3, q: "What is _______ way to get around in your city?", options: ["A. easy","B. easier","C. easiest","D. the easiest"], ans: "D" },
+                { num: 4, q: "According to the guide book, the Pena Palace is _______ place in Sintra.", options: ["A. the most beautiful","B. most beautiful","C. more beautiful","D. beautiful"], ans: "A" },
+                { num: 5, q: "Many people think the _______ city in the world is Tokyo.", options: ["A. modern","B. the most modern","C. more modern","D. modernly"], ans: "B" },
+                { num: 6, q: "What was _______ place you visited?", options: ["A. as cold","B. coldest","C. the coldest","D. cold"], ans: "C" },
+                { num: 7, q: "This hat is the _______ of all.", options: ["A. most cheap","B. as cheap as","C. cheapest","D. cheaper than"], ans: "C" },
+                { num: 8, q: "What was the _______ experience of the journey?", options: ["A. most amazing","B. best amazing","C. more amazing","D. better amazing"], ans: "A" },
+                { num: 9, q: "It is one of the _______ places I have ever visited.", options: ["A. more friendly","B. best friendly","C. friendlier","D. friendliest"], ans: "D" },
+                { num: 10, q: "Keangnam Hanoi Landmark Tower is _______ building in Hanoi.", options: ["A. higher","B. highest","C. the higher","D. the highest"], ans: "D" },
+                { num: 11, q: "What was the _______ distance you travelled in a day?", options: ["A. far","B. furthest","C. farther","D. as far as"], ans: "B" },
+                { num: 12, q: "Perhaps Hawaii has the _______ weather in the world.", options: ["A. nice","B. nicer","C. nicest","D. nicely"], ans: "C" },
+                { num: 13, q: "Here are the tickets. We _______ have a holiday in the Caribbean.", options: ["A. are going to","B. would like","C. would","D. is going to"], ans: "A" },
+                { num: 14, q: "_______ they _______ us tomorrow?", options: ["A. Did / visit","B. Would / visit","C. Have / visited","D. Are / going to visit"], ans: "D" },
+                { num: 15, q: "She _______ like to have a new hairstyle. She _______ have a haircut next Saturday.", options: ["A. will/ is going","B. would/ is going to","C. will/ will","D. would/ would"], ans: "B" },
+                { num: 16, q: "My daughter has just finished high school. She _______ to university next year.", options: ["A. goes","B. went","C. is going","D. has gone"], ans: "C" },
+                { num: 17, q: "They are going _______ dinner at a restaurant to celebrate their anniversary.", options: ["A. to having","B. have","C. having","D. to have"], ans: "D" },
+                { num: 18, q: "He _______ a trip to Zurich tomorrow. His train leaves at 7 a.m.", options: ["A. takes","B. would take","C. take","D. is going to take"], ans: "D" },
+                { num: 19, q: "We _______ look at a flat next week. We've confirmed with the host.", options: ["A. were going to","B. are going to","C. would","D. will be"], ans: "B" },
+                { num: 20, q: "What _______ you _______ next weekend?", options: ["A. are / going to do","B. did / do","C. would / do","D. were / doing"], ans: "A" },
+                { num: 21, q: "She _______ stay at home tonight.", options: ["A. isn't going to","B. wouldn't","C. hasn't","D. doesn't"], ans: "A" },
+                { num: 22, q: "_______ he _______ our football club?", options: ["A. Is / join","B. Is / going to join","C. Does / join","D. Is / joined"], ans: "B" },
+                { num: 23, q: "Tom and Sandra _______ their grandmother on holiday.", options: ["A. is going to visit","B. visits","C. are going to visit","D. is visiting"], ans: "C" },
+                { num: 24, q: "All the students laughed and talked _______ in the classroom.", options: ["A. noisy","B. noisily","C. noisier","D. noisiest"], ans: "B" },
+                { num: 25, q: "Do you speak Russian _______?", options: ["A. good","B. best","C. better","D. well"], ans: "D" },
+                { num: 26, q: "Ryan was very _______. He decided to leave the room right away.", options: ["A. angry","B. angrily","C. angrier","D. angriest"], ans: "A" },
+                { num: 27, q: "Peter is a _______ driver. He usually drives very _______.", options: ["A. fastly/fast","B. fastly/fastly","C. fast/fastly","D. fast/fast"], ans: "D" },
+                { num: 28, q: "I worked very _______ to finish my reports.", options: ["A. hardly","B. harder","C. hard","D. hardest"], ans: "C" },
+                { num: 29, q: "We can understand his lessons _______.", options: ["A. easy","B. easily","C. most easily","D. easiest"], ans: "B" },
+                { num: 30, q: "Are you OK? You're walking _______ slowly today.", options: ["A. a bit","B. lot","C. much","D. many"], ans: "A" },
+                { num: 31, q: "I'm speaking very _______ because the baby is sleeping. Please be really _______.", options: ["A. quiet/quiet","B. quiet/quietly","C. quietly/quietly","D. quietly/quiet"], ans: "D" },
+                { num: 32, q: "I rode slowly and felt really _______ in the morning air.", options: ["A. good","B. best","C. the best","D. the better"], ans: "A" },
+                { num: 33, q: "Because I didn't have a hat, I got _______ sunburn.", options: ["A. terribly","B. more terrible","C. most terrible","D. terrible"], ans: "D" },
+                { num: 34, q: "I'd like _______ room service, please.", options: ["A. to order","B. order","C. ordering","D. to ordering"], ans: "A" },
+                { num: 35, q: "I'm sorry _______ we're busy at the moment, we can't help you now.", options: ["A. and","B. but","C. so","D. or"], ans: "B" },
+                { num: 36, q: "Excuse me, could you _______ me?", options: ["A. to help","B. helping","C. to helping","D. help"], ans: "D" },
+                { num: 37, q: "That's very kind _______ you to help me wash my car.", options: ["A. with","B. to","C. of","D. for"], ans: "C" },
+                { num: 38, q: "A few years ago, I _______ on a group holiday to Bangkok.", options: ["A. go","B. going","C. went","D. am going"], ans: "C" },
+                { num: 39, q: "The _______ on my holiday was the weather. It was really cold.", options: ["A. bad","B. worse","C. worst thing","D. worse thing"], ans: "C" },
+                { num: 40, q: "It was really difficult _______ on the hot sand.", options: ["A. to walk","B. walk","C. walking","D. for walking"], ans: "A" },
+                { num: 41, q: "We walked _______ five hours, but it rained a lot.", options: ["A. with","B. to","C. in","D. for"], ans: "D" },
+                { num: 42, q: "The castle is _______ the coast, so it has a beautiful view.", options: ["A. in","B. on","C. at","D. from"], ans: "B" },
+                { num: 43, q: "It's very cold outside, _______ bring your coat with you.", options: ["A. but","B. because","C. so","D. and"], ans: "C" },
+                { num: 44, q: "Hello, I'm calling _______ the air conditioning.", options: ["A. about","B. for","C. with","D. to"], ans: "A" },
+                { num: 45, q: "Sandra looks _______ today.", options: ["A. happily","B. more happily","C. most happily","D. happy"], ans: "D" },
+                { num: 46, q: "Your music is too _______. I can't work.", options: ["A. loud","B. louder","C. loudest","D. loudly"], ans: "A" },
+                { num: 47, q: "Be _______! That coffee is very hot.", options: ["A. careful","B. carefully","C. most carefully","D. more carefully"], ans: "A" },
+                { num: 48, q: "He had a really _______ day yesterday.", options: ["A. badly","B. bad","C. worse","D. worst"], ans: "B" },
+                { num: 49, q: "Local people in that area usually use eagles _______ food in the mountains.", options: ["A. find","B. finding","C. to find","D. to finding"], ans: "C" },
+                { num: 50, q: "August is usually the _______ month of the year in my town.", options: ["A. dry","B. most dry","C. drier","D. driest"], ans: "D" }
+              ]
+            },
+            {
+              id: "IV", title: "IV. Reading (1–15)", type: "mcq",
+              questions: [
+                { num: 1, q: "(Berlin) Which of the following statements is TRUE?", options: ["A. The author went to Berlin on holiday.","B. The author didn't take a taxi from the airport to the hotel.","C. The author got the boarding pass at the airport.","D. The author checked in early in the morning."], ans: "B" },
+                { num: 2, q: "What does Craig Mathieson usually do?", options: ["A. He teaches at a Scottish school.","B. He organizes expeditions for teenagers to the Arctic.","C. He leads guided tours for all people to Arctic.","D. He does scientific research."], ans: "B" },
+                { num: 3, q: "What makes Sintra a popular place to visit in Portugal?", options: ["A. It is the capital of Portugal.","B. It is a wonderful beach.","C. It has modern architecture.","D. It is famous for beautiful old buildings."], ans: "D" },
+                { num: 4, q: "(Luxor) Which of the following statements is TRUE?", options: ["A. The Valley of King is a tourist site in Luxor.","B. The author wanted to take a guided tour.","C. Both are on the same side of the Nile River.","D. The author stayed in a hotel in The Valley of King."], ans: "A" },
+                { num: 5, q: "What was the consequence of the author's mistakes?", options: ["A. He/She brought only a bottle of water.","B. The weather was very hot.","C. He/She didn't wear a hat.","D. He/She was thirsty and tired."], ans: "D" },
+                { num: 6, q: "What did the author do on the way to the site?", options: ["A. rented a hostel","B. stopped to ask for directions","C. took photos of the beautiful scenery","D. drove quickly to the river"], ans: "C" },
+                { num: 7, q: "Which of the following statements is TRUE? (Athens)", options: ["A. never been to Greece before","B. never eaten Greek food","C. ever eaten octopus in NZ","D. never eaten octopus before"], ans: "D" },
+                { num: 8, q: "What is the best heading for this passage? (Michael Palin)", options: ["A. Before beginning his travels","B. Crossing continents","C. Where next?","D. In the footsteps of a hero"], ans: "C" },
+                { num: 9, q: "What is NOT the writer's experience? (Santorini)", options: ["A. riding horses","B. riding donkeys","C. riding camels","D. riding elephants"], ans: "B" },
+                { num: 10, q: "On which day did the travellers visit the temples in Thailand?", options: ["A. on the first day","B. on the second day","C. on the third day","D. on the last day"], ans: "B" },
+                { num: 11, q: "(Email to Sam) What is good about the hotel?", options: ["A. the rooms","B. the location","C. the price","D. the service"], ans: "B" },
+                { num: 12, q: "What is Adam's room like?", options: ["A. cheap","B. nice","C. perfect","D. dark"], ans: "D" },
+                { num: 13, q: "Who doesn't enjoy shopping?", options: ["A. Adam","B. Kamal","C. Scott","D. Sam"], ans: "A" },
+                { num: 14, q: "What are they going to do together tomorrow?", options: ["A. go shopping","B. visit museums","C. have dinner","D. meet a friend"], ans: "C" },
+                { num: 15, q: "Why does Adam want to meet Sam?", options: ["A. to talk to him about his visit","B. to plan another holiday","C. to show him holiday photos","D. to take some photos"], ans: "A" }
+              ]
+            },
+            {
+              id: "V", title: "V. Social English (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "You need a taxi to the airport. What do you say to the receptionist?", options: ["A. Can I book a taxi to the airport, please?","B. Where can I order a taxi?","C. Do you have a taxi?","D. Is airport transfer included?"], ans: "A" },
+                { num: 2, q: "What do you say if you want to know when the restaurant opens?", options: ["A. Can I have my breakfast ticket, please?","B. What time does the restaurant open?","C. Where is the restaurant?","D. Is the restaurant on the ground floor?"], ans: "B" },
+                { num: 3, q: "What do you say when you enter the hotel and see the receptionist?", options: ["A. Goodbye.","B. Excuse me, I have a reservation.","C. Can I have a room?","D. Where can I check out?"], ans: "B" },
+                { num: 4, q: "If you lose your key card, what do you say?", options: ["A. I lost my key card. Can I get a new one, please?","B. I need a new key card.","C. You have to give me a new key card.","D. Have you seen my key card?"], ans: "A" },
+                { num: 5, q: "- Bellman: Can I bring your bags to your room? - Guest: _______", options: ["A. No, I'm afraid.","B. I do apologise.","C. Thank you but don't worry, I can do it.","D. Maybe tomorrow."], ans: "C" },
+                { num: 6, q: "- Concierge: Can I offer you some brochures about local attractions? - Guest: _______", options: ["A. No, you can't. Thank you.","B. That's kind of you.","C. I don't know.","D. Another time perhaps."], ans: "B" },
+                { num: 7, q: "- Receptionist: Would you like me to arrange a taxi for you? - Guest: _______", options: ["A. Yes, that would be perfect.","B. No, I don't need one.","C. Maybe later.","D. You're welcome."], ans: "A" },
+                { num: 8, q: "- Concierge: Would you like me to arrange a tour for you? - Guest: _______", options: ["A. No, thank you.","B. That's great, thank you.","C. I'll think about it.","D. I'm afraid that's not possible."], ans: "B" },
+                { num: 9, q: "- Waiter: Would you like a cup of tea or coffee? - Guest: _______", options: ["A. No, thanks.","B. I'm not sure.","C. Coffee, please.","D. No, I don't need it."], ans: "C" },
+                { num: 10, q: "- Doorman: May I offer you an umbrella for the rain? - Guest: _______", options: ["A. No, I'm fine.","B. Maybe later.","C. I'll think about it.","D. Yes, that would be great."], ans: "D" }
+              ]
+            },
+            {
+              id: "VI", title: "VI. Writing (Part A: 1–5 & Part B: 6–10)", type: "writing",
+              questions: [
+                { part: "A", num: 1, prompt: "Tonight / I / take / photos / Moon / with / new / camera / . /", ans: "Tonight, I am going to take photos of the Moon with my new camera." },
+                { part: "A", num: 2, prompt: "What / be / best things / do / fun / city / ? /", ans: "What are the best things to do in the city?" },
+                { part: "A", num: 3, prompt: "I / like / village / because / I / spend / a lot / my / childhood / there / . /", ans: "I like my/ the village because I spent a lot of my childhood there." },
+                { part: "A", num: 4, prompt: "She / enjoy / look around / place / without / guide / . /", ans: "She enjoys looking around a place without a guide." },
+                { part: "A", num: 5, prompt: "they / plan / do / everything / together / ? /", ans: "Do they plan to do everything together?" },
+                { part: "B", num: 6, prompt: "Because I am travelling alone, I only need a single room. → I am travelling alone, _______________ a single room.", ans: "so I only need" },
+                { part: "B", num: 7, prompt: "The traffic is always bad, so you need to leave early. → You need to leave early _______________ always bad.", ans: "because the traffic is" },
+                { part: "B", num: 8, prompt: "No cities in the world is busier than New York. → New York _______________ city in the world.", ans: "is the busiest" },
+                { part: "B", num: 9, prompt: "No one in the class is better at English than Yoko. → Yoko _______________ English in the class.", ans: "is best at" },
+                { part: "B", num: 10, prompt: "He plans to visit the village this weekend. → He _______________ the village this weekend.", ans: "is going to visit" }
+              ]
+            },
+            {
+              id: "VII", title: "VII. Listening B (1–10)", type: "mcq",
+              questions: [
+                { num: 1, q: "What is the problem with Mr. Cooper?", options: ["A. He forgot his room number.","B. He can't keep his passport in the room's safe.","C. He lost his key card.","D. He needs a new room."], ans: "B" },
+                { num: 2, q: "What should Mr. Cooper do if he needs fresh air in his room?", options: ["A. open the windows","B. use the air conditioning","C. call the reception to unlock the windows","D. order room service"], ans: "B" },
+                { num: 3, q: "What does the receptionist promise to do about Mr. Cooper's problem?", options: ["A. send a technician immediately","B. move Mr. Cooper to another room","C. give a discount on the room","D. fix the shower himself"], ans: "A" },
+                { num: 4, q: "What does the receptionist suggest the guest do with his luggage?", options: ["A. leave it in his room","B. leave it at reception","C. take it to his car","D. store it in a luggage room"], ans: "D" },
+                { num: 5, q: "What was the best thing about the walking holiday?", options: ["A. the perfect weather","B. the difficulty of the walk","C. the amazing scenery","D. the opportunity to walk alone all the time"], ans: "C" },
+                { num: 6, q: "What is the main difference between Ben's and Sally's travel plans?", options: ["A. Ben likes the ocean, while Sally prefers trees.","B. Ben wants to avoid hot weather, while Sally enjoys exercise.","C. Ben buys presents, while Sally goes to the ocean.","D. Ben travels alone, while Sally travels with Denise."], ans: "B" },
+                { num: 7, q: "What is NOT mentioned as part of the Servas experience?", options: ["A. spending time with local people","B. cooking and eating together with the host","C. taking an organized tour","D. staying in a room with a view of the sea"], ans: "C" },
+                { num: 8, q: "What was one problem the speaker experienced on their holiday?", options: ["A. The weather was too hot.","B. The food was not tasty.","C. The walking shoes were uncomfortable.","D. The tent was too large."], ans: "C" },
+                { num: 9, q: "What isn't Dillon going to do on the first 2 days of his trip?", options: ["A. go on an organized tour","B. go sightseeing","C. try local food","D. spend time on the beach"], ans: "A" },
+                { num: 10, q: "What is TRUE about Búzio?", options: ["A. It's a big town.","B. It's about 200 km west of Rio.","C. It's located in Rio.","D. Its beaches are nice."], ans: "D" }
+              ]
+            }
+          ]
+        }
+      }
+    };
+
+    // =========================================================================
+    // STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_DATA_KEY = "erm_full_data_v2";
+    const STORAGE_PROG_KEY = "erm_full_prog_v2";
+
+    let appData = loadAppData();
+    let progress = loadProgress();
+    let currentTab = "answers";
+
+    function loadAppData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_DATA_KEY);
+        return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_PROG_KEY);
+        return saved ? JSON.parse(saved) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_PROG_KEY, JSON.stringify(progress));
+    }
+
+    function countAllQuestions() {
+      let total = 0;
+      Object.values(appData.units).forEach(u => {
+        u.sections.forEach(s => { total += s.questions.length; });
+      });
+      return total;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    // =========================================================================
+    // NAVIGATION & RENDER
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.remove("bg-white", "text-indigo-700", "shadow-sm");
+        btn.classList.add("text-white/90", "hover:bg-white/15");
+      });
+      const activeBtn = document.getElementById("tab-" + tab);
+      if (activeBtn) {
+        activeBtn.classList.remove("text-white/90", "hover:bg-white/15");
+        activeBtn.classList.add("bg-white", "text-indigo-700", "shadow-sm");
+      }
+
+      if (tab === "answers") renderAnswersPage();
+      else renderUnitPage(tab);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAnswersPage() {
+      const container = document.getElementById("view-container");
+      const keys = appData.answerKeys;
+      const totalQ = countAllQuestions();
+
+      const makeGrid = (arr) => `
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 text-xs">
+          ${arr.map((ans, idx) => `
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 flex items-center justify-between">
+              <span class="text-slate-500 font-medium">${idx + 1}.</span>
+              <span class="font-bold text-indigo-700">${ans}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const blocks = ["unit6", "unit7", "unit8"].map(uKey => {
+        const k = keys[uKey];
+        if (!k) return "";
+        return `
+          <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-50 to-blue-50 px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base sm:text-lg font-extrabold text-indigo-900">${k.title}</h2>
+              <button onclick="switchTab('${uKey}')" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+                Luyện tập ${uKey.toUpperCase()} (155 câu) →
+              </button>
+            </div>
+            <div class="p-5 space-y-5">
+              <div><h3 class="text-sm font-bold text-slate-800 mb-2">I. Phonetics (1–10)</h3>${makeGrid(k.I)}</div>
+              <div><h3 class="text-sm font-bold text-slate-800 mb-2">II. Vocabulary (1–50)</h3>${makeGrid(k.II)}</div>
+              <div><h3 class="text-sm font-bold text-slate-800 mb-2">III. Grammar (1–50)</h3>${makeGrid(k.III)}</div>
+              <div><h3 class="text-sm font-bold text-slate-800 mb-2">IV. Reading (1–15)</h3>${makeGrid(k.IV)}</div>
+              <div><h3 class="text-sm font-bold text-slate-800 mb-2">V. Social English (1–10)</h3>${makeGrid(k.V)}</div>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-emerald-50/50 border border-emerald-200 rounded-xl p-3.5">
+                  <h3 class="text-sm font-bold text-emerald-900 mb-2">VI. Writing A (1–5)</h3>
+                  <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+                    ${k.VI_A.map(item => `<li><span class="font-medium">${item}</span></li>`).join("")}
+                  </ol>
+                </div>
+                <div class="bg-sky-50/50 border border-sky-200 rounded-xl p-3.5">
+                  <h3 class="text-sm font-bold text-sky-900 mb-2">VI. Writing B (6–10)</h3>
+                  <ol start="6" class="list-decimal list-inside space-y-1 text-xs sm:text-sm text-slate-700">
+                    ${k.VI_B.map(item => `<li><span class="font-medium">${item}</span></li>`).join("")}
+                  </ol>
+                </div>
+              </div>
+              <div><h3 class="text-sm font-bold text-slate-800 mb-2">VII. Listening B (1–10)</h3>${makeGrid(k.VII_B)}</div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="mb-6 bg-white rounded-2xl border border-indigo-100 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-800">Bảng Đáp Án Chính Thức (Unit 6 → 8)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Hệ thống đã nạp đầy đủ <span class="font-bold text-indigo-700">${totalQ} câu hỏi</span> (155 câu/Unit × 3 Unit). Không bỏ sót mục nào.</p>
+          </div>
+          <button onclick="switchTab('unit6')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 shadow">Bắt đầu Unit 6 →</button>
+        </div>
+        <div class="space-y-6">${blocks}</div>
+      `;
+    }
+
+    function getSectionStats(unitKey, section) {
+      const unitProg = progress[unitKey] || {};
+      const secProg = unitProg[section.id] || {};
+      let correct = 0, wrong = 0, done = 0;
+
+      if (section.type === "mcq") {
+        section.questions.forEach(q => {
+          const picked = secProg[q.num];
+          if (picked) {
+            done++;
+            if (picked === q.ans) correct++;
+            else wrong++;
+          }
+        });
+      } else {
+        section.questions.forEach(q => {
+          const key = `${q.part}_${q.num}`;
+          const st = secProg[key];
+          if (st && (st.checked || st.shown)) {
+            done++;
+            if (st.isCorrect === true) correct++;
+            else if (st.isCorrect === false) wrong++;
+          }
+        });
+      }
+      return { correct, wrong, done, total: section.questions.length };
+    }
+
+    function getUnitStats(unitKey) {
+      const unit = appData.units[unitKey];
+      let correct = 0, wrong = 0, done = 0, total = 0;
+      unit.sections.forEach(sec => {
+        const s = getSectionStats(unitKey, sec);
+        correct += s.correct;
+        wrong += s.wrong;
+        done += s.done;
+        total += s.total;
+      });
+      return { correct, wrong, done, total };
+    }
+
+    function renderUnitPage(unitKey) {
+      const container = document.getElementById("view-container");
+      const unit = appData.units[unitKey];
+      if (!unit) return;
+      const uStats = getUnitStats(unitKey);
+
+      const sectionLinks = unit.sections.map(sec => `
+        <a href="#sec-${unitKey}-${sec.id}" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition">
+          ${sec.title}
+        </a>
+      `).join("");
+
+      const sectionsHtml = unit.sections.map(sec => {
+        const sStats = getSectionStats(unitKey, sec);
+        const secProg = (progress[unitKey] && progress[unitKey][sec.id]) || {};
+        let bodyHtml = "";
+
+        if (sec.type === "mcq") {
+          bodyHtml = sec.questions.map(q => {
+            const picked = secProg[q.num];
+            const isAnswered = !!picked;
+            const optsHtml = q.options.map(opt => {
+              const letter = opt.trim().charAt(0);
+              let cls = "bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-700";
+              if (isAnswered) {
+                if (letter === q.ans) cls = "bg-emerald-50 border-emerald-500 text-emerald-800 font-bold ring-1 ring-emerald-500";
+                else if (letter === picked && picked !== q.ans) cls = "bg-rose-50 border-rose-500 text-rose-800 font-bold ring-1 ring-rose-500";
+                else cls = "bg-slate-50 border-slate-200 text-slate-400";
+              }
+              return `
+                <button onclick="selectOption('${unitKey}', '${sec.id}', ${q.num}, '${letter}')"
+                  class="option-btn text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm ${cls}">
+                  ${opt}
+                </button>
+              `;
+            }).join("");
+
+            const badge = isAnswered
+              ? (picked === q.ans
+                ? `<span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">✓ Đúng</span>`
+                : `<span class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">✗ Sai (Đáp án: ${q.ans})</span>`)
+              : "";
+
+            return `
+              <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <p class="text-sm font-semibold text-slate-800">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs px-2 py-0.5 rounded-md mr-1.5">Câu ${q.num}</span>
+                    ${q.q}
+                  </p>
+                  ${badge}
+                </div>
+                <div class="grid sm:grid-cols-2 gap-2">${optsHtml}</div>
+              </div>
+            `;
+          }).join("");
+        } else {
+          bodyHtml = sec.questions.map(q => {
+            const key = `${q.part}_${q.num}`;
+            const state = secProg[key] || { text: "", shown: false, checked: false, isCorrect: null };
+            const checkBadge = state.checked
+              ? (state.isCorrect
+                ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">✓ Chính xác</span>`
+                : `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">✗ Chưa khớp (xem đáp án mẫu)</span>`)
+              : "";
+            return `
+              <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <p class="text-sm font-semibold text-slate-800">
+                    <span class="inline-block bg-amber-100 text-amber-800 font-bold text-xs px-2 py-0.5 rounded-md mr-1.5">Phần ${q.part} - Câu ${q.num}</span>
+                    ${q.prompt}
+                  </p>
+                  ${checkBadge}
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" value="${escapeHtml(state.text || "")}"
+                    oninput="updateWritingInput('${unitKey}', '${sec.id}', '${key}', this.value)"
+                    placeholder="Gõ câu trả lời của bạn..."
+                    class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white" />
+                  <button onclick="checkWritingAnswer('${unitKey}', '${sec.id}', '${key}', '${escapeJs(q.ans)}')"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold whitespace-nowrap transition">
+                    Kiểm tra
+                  </button>
+                  <button onclick="toggleWritingAnswer('${unitKey}', '${sec.id}', '${key}')"
+                    class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold whitespace-nowrap transition">
+                    ${state.shown ? "Ẩn đáp án mẫu" : "Hiện đáp án mẫu"}
+                  </button>
+                </div>
+                ${state.shown ? `
+                  <div class="mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+                    <span class="font-bold">Đáp án mẫu:</span> ${q.ans}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("");
+        }
+
+        return `
+          <section id="sec-${unitKey}-${sec.id}" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden scroll-mt-32">
+            <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-800">${sec.title}</h3>
+                <div class="flex items-center gap-3 mt-1 text-xs font-semibold">
+                  <span class="text-slate-500">Đã làm: ${sStats.done}/${sStats.total}</span>
+                  <span class="text-emerald-600">Đúng: ${sStats.correct}</span>
+                  <span class="text-rose-600">Sai: ${sStats.wrong}</span>
+                </div>
+              </div>
+              <button onclick="resetSection('${unitKey}', '${sec.id}')"
+                class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+                🔄 Làm lại phần này
+              </button>
+            </div>
+            <div class="p-5 space-y-3">${bodyHtml}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl font-extrabold text-indigo-900">${unit.name} (${uStats.total} câu)</h2>
+              <p class="text-xs text-slate-500">Click chọn đáp án để xem ngay Đúng / Sai. Writing kiểm tra đối chiếu tự động hoặc hiện đáp án mẫu.</p>
+            </div>
+            <button onclick="resetUnit('${unitKey}')"
+              class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+              🗑️ Làm lại toàn bộ Unit
+            </button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-slate-500 font-medium">Đã làm / Tổng</div>
+              <div class="text-lg font-extrabold text-slate-800">${uStats.done} / ${uStats.total}</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-emerald-700 font-medium">Số câu Đúng</div>
+              <div class="text-lg font-extrabold text-emerald-700">${uStats.correct}</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-rose-700 font-medium">Số câu Sai</div>
+              <div class="text-lg font-extrabold text-rose-700">${uStats.wrong}</div>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3 text-center">
+              <div class="text-xs text-indigo-700 font-medium">Tỷ lệ đúng</div>
+              <div class="text-lg font-extrabold text-indigo-700">
+                ${(uStats.correct + uStats.wrong) > 0 ? Math.round((uStats.correct / (uStats.correct + uStats.wrong)) * 100) : 0}%
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-xs font-bold text-slate-400 mr-1">Chuyển nhanh:</span>
+            ${sectionLinks}
+          </div>
+        </div>
+        <div class="space-y-6">${sectionsHtml}</div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    function selectOption(unitKey, secId, qNum, letter) {
+      if (!progress[unitKey]) progress[unitKey] = {};
+      if (!progress[unitKey][secId]) progress[unitKey][secId] = {};
+      progress[unitKey][secId][qNum] = letter;
+      saveProgress();
+      renderUnitPage(unitKey);
+    }
+
+    function updateWritingInput(unitKey, secId, key, val) {
+      if (!progress[unitKey]) progress[unitKey] = {};
+      if (!progress[unitKey][secId]) progress[unitKey][secId] = {};
+      if (!progress[unitKey][secId][key]) progress[unitKey][secId][key] = { text: "", shown: false, checked: false, isCorrect: null };
+      progress[unitKey][secId][key].text = val;
+      saveProgress();
+    }
+
+    function normalizeStr(s) {
+      return (s || "").toLowerCase().replace(/[.,?!]/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function checkWritingAnswer(unitKey, secId, key, expectedAns) {
+      if (!progress[unitKey]) progress[unitKey] = {};
+      if (!progress[unitKey][secId]) progress[unitKey][secId] = {};
+      if (!progress[unitKey][secId][key]) progress[unitKey][secId][key] = { text: "", shown: false, checked: false, isCorrect: null };
+      const state = progress[unitKey][secId][key];
+      const userNorm = normalizeStr(state.text);
+      const expNorm = normalizeStr(expectedAns);
+      state.checked = true;
+      state.shown = true;
+      state.isCorrect = userNorm !== "" && (userNorm === expNorm || expNorm.includes(userNorm));
+      saveProgress();
+      renderUnitPage(unitKey);
+    }
+
+    function toggleWritingAnswer(unitKey, secId, key) {
+      if (!progress[unitKey]) progress[unitKey] = {};
+      if (!progress[unitKey][secId]) progress[unitKey][secId] = {};
+      if (!progress[unitKey][secId][key]) progress[unitKey][secId][key] = { text: "", shown: false, checked: false, isCorrect: null };
+      progress[unitKey][secId][key].shown = !progress[unitKey][secId][key].shown;
+      saveProgress();
+      renderUnitPage(unitKey);
+    }
+
+    function resetSection(unitKey, secId) {
+      if (progress[unitKey] && progress[unitKey][secId]) {
+        delete progress[unitKey][secId];
+        saveProgress();
+        renderUnitPage(unitKey);
+        showToast("Đã làm mới phần " + secId + "!");
+      }
+    }
+
+    function resetUnit(unitKey) {
+      if (progress[unitKey]) {
+        delete progress[unitKey];
+        saveProgress();
+        renderUnitPage(unitKey);
+        showToast("Đã làm mới toàn bộ " + unitKey.toUpperCase() + "!");
+      }
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function escapeJs(str) {
+      return (str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    // =========================================================================
+    // JSON IMPORT / EXPORT
+    // =========================================================================
+    function openJsonModal() {
+      document.getElementById("json-editor").value = JSON.stringify(appData, null, 2);
+      document.getElementById("json-error").classList.add("hidden");
+      document.getElementById("json-modal").classList.remove("hidden");
+    }
+
+    function closeJsonModal() {
+      document.getElementById("json-modal").classList.add("hidden");
+    }
+
+    function saveJsonFromModal() {
+      const errEl = document.getElementById("json-error");
+      try {
+        const parsed = JSON.parse(document.getElementById("json-editor").value);
+        if (!parsed.answerKeys || !parsed.units) throw new Error("JSON phải có đủ 'answerKeys' và 'units'.");
+        appData = parsed;
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(appData));
+        closeJsonModal();
+        switchTab(currentTab);
+        showToast("✅ Đã cập nhật dữ liệu JSON thành công!");
+      } catch (e) {
+        errEl.textContent = "Lỗi JSON: " + e.message;
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function exportJsonFile() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "english-review-465-questions.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("⬇️ Đã tải file JSON (465 câu)!");
+    }
+
+    function importJsonFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => { document.getElementById("json-editor").value = e.target.result; };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      localStorage.removeItem(STORAGE_DATA_KEY);
+      document.getElementById("json-editor").value = JSON.stringify(appData, null, 2);
+      showToast("Đã khôi phục đầy đủ 465 câu gốc!");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      switchTab("answers");
+    });
+  </script>
+</body>
+</html>
